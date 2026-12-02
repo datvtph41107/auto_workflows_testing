@@ -1,5 +1,6 @@
-# Handoff — M01.07
+# Handoff — M02
 Date: 2026-12-02
-- LAB-001 PASS on learner evidence: n8n 2.49.9 HTTP 200; full definition reviewed; 964fb82 versioned; learner confirms 7/7 import checklist, actual output [{"title":"Build first business workflow","status":"pending","source":"manual","label":"[pending] Build first business workflow"}], IF True and original intact. Intentional error/recovery reported earlier; no execution IDs or independent local access.
-- M01.01–06 closed for basic learning. JSON-first proposed working approach; no automatic deployment tested.
-- Next ONLY: M01.07 learner choice. REQ-002 proposes A Engineering destination, D Work intake first slice; no actual external actions or approved architecture. Once selected, M02 short runtime persistence check, then M03 webhook intake JSON-first. No production, credentials, Figma/AI/DB/MCP yet. Main unchanged.
+- M01 complete; learner explicitly selected A Engineering, JSON-first. REQ-002 intake first slice approved direction; no external write.
+- M02.01 prepared: Makefile and scripts/import-workflow.py, source checked exact n8n@2.49.9. No local execution yet; script is new-copy import only, refuses top-level IDs, no auto publish. Existing Compose unchanged.
+- Next: docs/labs/M02.md: record workflow IDs and health, restart, verify persistence, import LAB-002 CLI Check once, execute by actual new ID and record output or blocker. Original workflows untouched by assistant.
+- After gate M03 JSON-first webhook implementation. No credential, production, GitHub Issues or Figma/AI yet. Main unchanged.
