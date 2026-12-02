@@ -2,7 +2,7 @@
 
 Phòng thực hành xây dựng hệ thống tự động hóa công việc và vận hành doanh nghiệp có sự phối hợp của con người, phần mềm, dữ liệu và AI.
 
-**Trạng thái:** M01.06 — Workflow JSON & Git. Người học xác nhận Stop And Error và recovery; chờ export thật và đối chiếu output. Chưa có agent runtime hoặc tích hợp thật.
+**Trạng thái:** M01.06 — Workflow JSON & Git. Người học xác nhận Stop And Error và recovery; đã export local và đối chiếu graph 5 node/4 kết nối từ terminal; chờ review JSON đầy đủ và import bản sao. Chưa có agent runtime hoặc tích hợp thật.
 
 ## Bắt đầu
 1. Đọc [AGENTS.md](AGENTS.md) nếu là AI hỗ trợ.
