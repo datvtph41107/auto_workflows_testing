@@ -4,6 +4,8 @@ Phòng thực hành xây dựng hệ thống tự động hóa công việc và 
 
 **Trạng thái:** M03.01 — Engineering Intake. M01/M02 hoàn thành theo evidence; workflow JSON và smoke suite đã chuẩn bị, chờ chạy local. Chưa có agent runtime hoặc tích hợp thật.
 
+**Phương pháp:** GUI-native, code-assisted, Git-versioned ([ADR-002](docs/decisions/ADR-002.md), [quy trình thay đổi](docs/operations/WORKFLOW-CHANGE-CONTROL.md)). n8n là workspace chính; JSON/CLI hỗ trợ khi cần, không bắt buộc.
+
 ## Bắt đầu
 1. Đọc [AGENTS.md](AGENTS.md) nếu là AI hỗ trợ.
 2. Đọc [requirement nền tảng](docs/requirements/REQ-001.md) và [roadmap](ROADMAP.md).

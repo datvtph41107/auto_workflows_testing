@@ -15,3 +15,5 @@
 
 ## M01.07 proposal after LAB-001
 A Engineering as long-term destination, D Work intake as first slice; this reconciles earlier D suggestion with engineering goal without assuming Figma/AI are prerequisites. See [REQ-002](REQ-002.md). Learner selected A and JSON-first on 2026-12-02; first slice is work intake per REQ-002. M02 runtime gate before M03.
+
+Working method superseded 2026-12-02 by ADR-002: A Engineering remains chosen; GUI-native, code-assisted and Git-versioned replace mandatory JSON-first.

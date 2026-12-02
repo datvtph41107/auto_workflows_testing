@@ -1,5 +1,6 @@
-# Handoff — M03.01
+# Handoff — M03.01 workspace-first
 Date: 2026-12-02
-- M02 PASS: learner CLI import, restart persistence, health ok, CLI execute successful on broker 5680; no raw tokens stored. See M02.md. Compose unchanged.
-- M03.01 definition and synthetic fixtures/smoke script committed; static graph and node schemas reviewed, no local runtime executed by assistant. Next ONLY: pull, make wait-ready, make import-new FILE=workflows/engineering-intake.json once, deliberate local-only Publish by learner, curl and make test-intake. Report actual results. See docs/labs/M03-01.md.
-- No GitHub issues, AI, DB business, public deployment or credentials. Main unchanged. M03.02 only after intake gate.
+- User corrected method: GUI-native, code-assisted, Git-versioned; A Engineering remains. ADR-002 accepted, DEV-01 change control documented, agents/guide aligned.
+- review-workflow.py optional read-only diff for current credential-free lab, 5/5 synthetic tests in assistant sandbox; live GUI export not yet tested. Existing Makefile and workflow unchanged.
+- Next ONLY: open existing Engineering Intake v0.1 in n8n (if absent import once via GUI), inspect nodes, test webhook with HTTP client and GUI output; eight contract cases manual or optional smoke, deliberate local Publish if needed. No repeated import, no mandatory source change. If meaningful GUI change, export/reconcile per change-control guide.
+- M01/M02 historical PASS, M03.01 runtime still pending. No GitHub Issue, external write, AI, DB or public deployment. Main unchanged.

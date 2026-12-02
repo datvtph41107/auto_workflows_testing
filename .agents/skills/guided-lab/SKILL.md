@@ -9,3 +9,5 @@ description: Hướng dẫn thực hành từng bước một workflow hoặc in
 4. Hỏi người học gửi output đã che bí mật hoặc trực tiếp kiểm tra nếu có công cụ được phép. Không thay expected thành observed.
 5. Chạy/đề nghị kiểm tra một trường hợp lỗi có kiểm soát; ghi kết quả bằng mẫu docs/labs/RESULT-TEMPLATE.md.
 6. Chỉ đánh dấu PASS khi tiêu chí được chứng minh; cập nhật TODO và handoff, không tự nhảy giai đoạn.
+
+7. Follow ADR-002: use existing GUI workflow first; no mandatory CLI, no duplicate import, code only for useful changes. Export/reconcile at meaningful checkpoints. Use optional HTTP smoke tools where helpful, not as replacement for understanding GUI.

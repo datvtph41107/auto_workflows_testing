@@ -18,3 +18,5 @@ Mỗi giai đoạn là một khả năng có thể kiểm chứng, không phải
 | M11 | Production readiness | Threat model, retry, audit, backup, recovery, chi phí, approval |
 
 M01 hoàn thành; người học chọn A Engineering và JSON-first. M02 PASS theo learner evidence; M03.01 local intake definition triển khai, runtime pending; M04–M11 chưa mở. Có thể đổi thứ tự bằng decision khi phát hiện dependency. Không coi hoàn thành giai đoạn là đã production-ready.
+
+Working method updated by ADR-002: GUI-native, code-assisted, Git-versioned. Prior JSON/CLI experiments remain valid capabilities, not mandatory process.

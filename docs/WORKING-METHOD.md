@@ -5,11 +5,15 @@ Problem → Research → Requirement → Options → Decision → Implementation
 
 Đặt câu hỏi, nêu baseline thực tế. Mô tả surface/root/mechanism/impact/solution/operation. Chọn phương án tối thiểu đủ đáp ứng; ghi chi phí học, phí dịch vụ, vận hành và rollback. Không đồng nhất ví dụ với kết quả thực thi.
 
+## Workspace-first (ADR-002)
+GUI-native, code-assisted, Git-versioned. n8n is authoritative for current draft/published/runtime state; Git is authoritative for reviewed portable snapshots and requirement history. No automatic sync. Use the existing workflow, export at meaningful change checkpoints, reconcile conflicts before editing, and apply code patches only when beneficial. See [workflow change control](operations/WORKFLOW-CHANGE-CONTROL.md).
+
 ## Source of truth
 - Requirement: docs/requirements/
 - Giai đoạn: ROADMAP.md; trạng thái task: TODO.md
 - Quyết định: docs/decisions/
 - Bằng chứng lab: docs/labs/ (redacted)
+- Workflow definition snapshots: workflows/ (reviewed, not live runtime).
 - Handoff: .agent/HANDOFF.md
 - Agent behavior: AGENTS.md và skills
 

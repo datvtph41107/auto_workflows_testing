@@ -8,6 +8,11 @@
 - Chọn đúng một nhiệm vụ đang mở; nếu người dùng yêu cầu phạm vi khác, ghi lại thay đổi phạm vi.
 - Sử dụng skill phù hợp trong .agents/skills/ nếu client hỗ trợ, nếu không đọc thủ công.
 
+## Working mode (ADR-002)
+- n8n GUI is the primary working/operating workspace; code and JSON are optional tools for intentional changes, integration, review and recovery. Do not force CLI-only or JSON-first.
+- Before code changes, check whether the GUI draft changed; reconcile actual export with Git if necessary. No duplicate imports or automatic overwrite. Keep runtime credentials/executions separate from Git. Publish is an explicit user action.
+- Use docs/operations/WORKFLOW-CHANGE-CONTROL.md; only version meaningful reviewed changes, not every run or click.
+
 ## Rules
 - Problem → Requirement → Evidence → Options → Decision → Implementation → Verification → Handoff.
 - Phân biệt dữ kiện đã kiểm chứng, giả thuyết, ví dụ minh họa và kết quả dự kiến. Nêu phiên bản và nguồn khi liên quan. Không bịa log, test, commit hoặc kết quả production.
