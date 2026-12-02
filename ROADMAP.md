@@ -17,4 +17,4 @@ Mỗi giai đoạn là một khả năng có thể kiểm chứng, không phải
 | M10 | Cross-functional | Chuyển giao trạng thái giữa hai dây chuyền, ownership và lỗi |
 | M11 | Production readiness | Threat model, retry, audit, backup, recovery, chi phí, approval |
 
-M01–M11 chưa triển khai. Có thể đổi thứ tự bằng decision khi phát hiện dependency. Không coi hoàn thành giai đoạn là đã production-ready.
+M01 LAB-001 đã hoàn thành theo bằng chứng người học; M01.07 đang chọn use case. M02–M11 chưa hoàn thành; chưa mở triển khai phase tiếp theo. Có thể đổi thứ tự bằng decision khi phát hiện dependency. Không coi hoàn thành giai đoạn là đã production-ready.

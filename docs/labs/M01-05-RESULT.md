@@ -32,3 +32,6 @@ M01.05 behavioral recovery reported complete; full acceptance evidence pending d
 
 ## Full export confirmation
 Learner-provided JSON confirms both Set nodes typeVersion 3.5, restored mapping with title.trim() and label separator space, IF strict boolean true, false connected to Stop and Error. This establishes static configuration, not the exact evaluator branch in the earlier run. Runtime recovery remains learner-reported; see M01-06.md for import experiment.
+
+## Closure on learner evidence
+M01.06 imported copy produced [{"title":"Build first business workflow","status":"pending","source":"manual","label":"[pending] Build first business workflow"}]. Restored logic and IF True reported; deliberate failure and recovery previously reported. Accept M01.05 for basic learning, not independent reproduction of original cases. No separate execution IDs available.
