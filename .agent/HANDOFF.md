@@ -1,5 +1,5 @@
-# Handoff — WF-00
+# Handoff — WF-01
 Date: 2026-12-02
-- User directs real AI-orchestrated development on this repo, with Figma and other services. ChatGPT GitHub connector read verified; actual issue #1 created. REQ-003 and workflow definition committed; no local execution or credential yet.
-- Next: import workflows/github-bridge-probe.json once in existing GUI, configure repo-scoped GitHub token in three GitHub nodes, run exactly one manual or scheduled path, check issue #1 actual feedback + execution, unpublish. See docs/labs/WF-00.md. No generic queue.
-- M01/M02 pass; M03.01 and n8n-as-code pilot deferred, not marked done. Main unchanged; compose unchanged. Figma plugin suggested, connection not verified. Next context/agent/design after bridge evidence.
+- WF-00 manual PASS, execution #53, 2.407s, issue #1 closed and blob SHA independently matched. Prior 403 missing repository permissions resolved; schedule/closed guard not tested. Keep WF-00 unpublished.
+- WF-01 definition authored: read current dev SHA once, retrieve nine selected docs, decode/aggregate using JS Code nodes. Next import once and reuse GitHub credential in HTTP Request and GitHub file nodes; execute manually and inspect actual one-item output. See docs/labs/WF-01.md. No local execution yet.
+- Next after gate: callable sub-workflow, dispatcher, structured AI requirement review. Figma ChatGPT account verified; no file-level or n8n Figma connection. Main and Compose unchanged. Earlier M03 and tool pilot deferred.

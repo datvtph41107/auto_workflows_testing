@@ -1,6 +1,6 @@
 # TODO — Current work
 
-**Current phase: WF-00 — AI connectivity (REQ-003). M03.01 remaining work deferred by user direction.** Chỉ mở một bài thực hành tại một thời điểm.
+**Current phase: WF-01 — Project Context (REQ-003). M03.01 remaining work deferred by user direction.** Chỉ mở một bài thực hành tại một thời điểm.
 
 ## M00 — foundation
 - [x] M00.01 Xác định mục tiêu nghiên cứu và phạm vi (README, REQ-001).
@@ -39,6 +39,11 @@ M04–M11 xem ROADMAP.md. Tách task chi tiết khi phase được mở, không 
 ## WF-00 — first real service chain
 - [x] WF-00.01 Verify ChatGPT GitHub connection and dev ref; record REQ-003.
 - [x] WF-00.02 Create actual single-use issue #1 and author n8n workflow definition, source schema inspected.
-- [ ] WF-00.03 Configure GitHub credential in n8n, import once via GUI and deliberately run probe (manual or schedule).
-- [ ] WF-00.04 Verify actual issue result and execution, closed guard; unpublish schedule.
-- [ ] WF-01 Load pinned project context; Figma read integration after probe.
+- [x] WF-00.03 Configure GitHub credential in n8n, import once via GUI and deliberately run probe (manual or schedule).
+- [x] WF-00.04 Verify manual execution #53 and issue #1 closed; blob SHA matched. Keep unpublished. Closed guard re-run / schedule not tested; deferred to dispatcher.
+
+## WF-01 — Project Context
+- [x] WF-01.01 Author pinned-revision context workflow with nine documents; inspect upstream node/runner source.
+- [ ] WF-01.02 Import once, reuse GitHub credential in two nodes, execute and verify one decoded context package.
+- [ ] WF-01.03 Expose as sub-workflow after runtime verification; integrate dispatcher and AI review.
+- [ ] Figma file-level access and n8n Figma service integration (ChatGPT account connection verified only).
