@@ -2,7 +2,7 @@
 
 Phòng thực hành xây dựng hệ thống tự động hóa công việc và vận hành doanh nghiệp có sự phối hợp của con người, phần mềm, dữ liệu và AI.
 
-**Trạng thái:** M01.01 — Automation fundamentals; chuẩn bị môi trường local tùy chọn. Chưa có runtime, workflow đã chạy, agent runtime hoặc tích hợp thật.
+**Trạng thái:** M01.03 — Manual Trigger. Người học báo local n8n hoạt động; chưa nhận output version/health gốc. Chưa có workflow execution được xác minh, agent runtime hoặc tích hợp thật.
 
 ## Bắt đầu
 1. Đọc [AGENTS.md](AGENTS.md) nếu là AI hỗ trợ.
