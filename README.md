@@ -2,7 +2,7 @@
 
 Phòng thực hành xây dựng hệ thống tự động hóa công việc và vận hành doanh nghiệp có sự phối hợp của con người, phần mềm, dữ liệu và AI.
 
-**Trạng thái:** M01.03 — Manual Trigger. Người học báo local n8n hoạt động; chưa nhận output version/health gốc. Chưa có workflow execution được xác minh, agent runtime hoặc tích hợp thật.
+**Trạng thái:** M01.05 — Data flow & expressions. Người học báo local n8n hoạt động và hoàn thành Manual Trigger/Edit Fields; chưa nhận JSON/execution ID hoặc version/health gốc. Chưa có agent runtime hoặc tích hợp thật.
 
 ## Bắt đầu
 1. Đọc [AGENTS.md](AGENTS.md) nếu là AI hỗ trợ.
@@ -10,7 +10,7 @@ Phòng thực hành xây dựng hệ thống tự động hóa công việc và 
 3. Xem [TODO.md](TODO.md) để biết duy nhất công việc đang mở.
 4. Đọc [handoff](.agent/HANDOFF.md) và [phương pháp làm việc](docs/WORKING-METHOD.md).
 5. Đọc [M01.01 — môi trường và khái niệm](docs/labs/M01-01.md).
-6. Thực hành theo [LAB-001](docs/labs/LAB-001.md) khi bắt đầu M01.
+6. Thực hành theo [LAB-001](docs/labs/LAB-001.md), hiện tại [M01.05](docs/labs/M01-05.md).
 
 ## Đích đến
 Khả năng tự thiết kế, thực hiện, kiểm chứng và vận hành dây chuyền từ yêu cầu tới kết quả: phát triển web, thiết kế, marketing, quảng cáo, CRM, nhập liệu, thu chi và báo cáo. Không mặc định n8n, Supabase, MCP hoặc multi-agent là bắt buộc.
