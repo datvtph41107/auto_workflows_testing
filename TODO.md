@@ -1,6 +1,6 @@
 # TODO — Current work
 
-**Current phase: M01.05a — validation correction; LAB-001 acceptance pending.** Chỉ mở một bài thực hành tại một thời điểm.
+**Current phase: M01.06 — Workflow JSON & Git; final lab evidence pending.** Chỉ mở một bài thực hành tại một thời điểm.
 
 ## M00 — foundation
 - [x] M00.01 Xác định mục tiêu nghiên cứu và phạm vi (README, REQ-001).
@@ -14,8 +14,8 @@
 - [x] M01.02 Local n8n 2.49.9, HTTP 200 /healthz theo output người học cung cấp; xem docs/labs/M01-01.md.
 - [x] M01.03 Manual Trigger: người học xác nhận quan sát 1 item rỗng (không có JSON gốc).
 - [ ] M01.04 Thêm Edit Fields, kiểm tra input/output (người học báo hoàn thành; actual JSON chưa gửi).
-- [ ] M01.05 Chạy lại với input khác và xem execution; 10/10 thao tác reported, actual Success/null title không đủ xác nhận recovery. M01.05a: kiểm tra mapping, IF + Stop And Error, chạy A/B/failure/recovery; xem docs/labs/M01-05-RESULT.md.
-- [ ] M01.06 Ghi evidence, giải thích vì sao chạy được; export đã kiểm tra bí mật nếu phù hợp.
+- [ ] M01.05 Chạy lại với input khác và xem execution; 10/10 thao tác reported, actual Success/null title không đủ xác nhận recovery. M01.05a: người học xác nhận Stop And Error thất bại và recovery thành công; actual recovery JSON/IDs còn thiếu, đối chiếu trong M01.06. Xem docs/labs/M01-05-RESULT.md.
+- [ ] M01.06 Đang thực hiện: export workflow thật, review JSON/metadata/secrets, version trên dev, import bản sao và đối chiếu kết quả. Xem docs/labs/M01-06.md.
 - [ ] M01.07 Chốt dây chuyền nghiệp vụ đầu tiên với người học.
 
 ## Backlog

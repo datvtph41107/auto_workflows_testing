@@ -1,7 +1,5 @@
-# Handoff — M01.05a
+# Handoff — M01.06
 Date: 2026-12-02
-- Learner supplied n8n 2.49.9 and health HTTP 200; M01.02 accepted. Manual Trigger empty item learner-observed; M01.03 accepted.
-- Learner reports M01.05 10/10 steps; Normalize Success in 8ms but title null and label missing separator space. Exact run (failure/recovery) unknown. No execution ID.
-- Read source at exact n8n tag; null behavior plausible; no direct local access or exact engine trace.
-- Next ONLY: follow docs/labs/M01-05-RESULT.md; restore mapping, test A/B, IF boolean title validation and Stop And Error false branch, verify intentional invalid and recovered runs. Send actual evidence and concept explanation. M01.06 export after acceptance.
-- Main unchanged; no external integrations, provider, data platform or business workflow selected.
+- n8n 2.49.9 and HTTP 200 evidenced. Learner confirms IF configured, Stop And Error failed intentionally and recovery succeeded. Earlier Success/null output preserved in M01-05-RESULT.md; raw recovery JSON, execution IDs and exact export not yet received.
+- Next ONLY: docs/labs/M01-06.md. Export current saved LAB-001 Manual Data to ignored exports-private/, inspect and sanitize, then version workflows/lab-001-manual-data.json on dev and import separate manual-only copy. Request real JSON/evidence, never create fictitious export. No credentials or publication.
+- M01.01/04/05 final evidence reconciled during review; M01.07 not started. Main unchanged. No external integrations.
