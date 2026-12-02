@@ -1,6 +1,6 @@
 # TODO — Current work
 
-**Current phase: M02 — Runtime persistence & CLI import.** Chỉ mở một bài thực hành tại một thời điểm.
+**Current phase: M03.01 — Engineering Intake local HTTP contract.** Chỉ mở một bài thực hành tại một thời điểm.
 
 ## M00 — foundation
 - [x] M00.01 Xác định mục tiêu nghiên cứu và phạm vi (README, REQ-001).
@@ -20,9 +20,14 @@
 
 ## M02 — runtime
 - [x] M02.01 Chốt local runtime, volume và phương pháp JSON-first; chuẩn bị Makefile/script, kiểm tra source CLI đúng tag.
-- [ ] M02.02 Kiểm tra health, workflow IDs trước/sau restart và database file.
-- [ ] M02.03 Import bản mới bằng Server CLI, xác minh ID mới/original intact.
-- [ ] M02.04 Execute bản mới và ghi output, chốt gate trước M03.
+- [x] M02.02 Kiểm tra health, workflow IDs trước/sau restart và database file.
+- [x] M02.03 Import bản mới bằng Server CLI, xác minh ID mới/original intact.
+- [x] M02.04 Execute bản mới và ghi output, chốt gate trước M03.
+
+## M03 — integration
+- [x] M03.01a Build JSON workflow, synthetic fixtures and smoke test; inspect exact node versions.
+- [ ] M03.01b Import, deliberately publish local only, verify curl and 8/8 smoke cases; see docs/labs/M03-01.md.
+- [ ] M03.02 Evaluate GitHub issue integration after intake gate; no external writes yet.
 
 ## Backlog
-M03–M11 xem ROADMAP.md. Tách task chi tiết khi phase được mở, không đánh dấu trước.
+M04–M11 xem ROADMAP.md. Tách task chi tiết khi phase được mở, không đánh dấu trước.

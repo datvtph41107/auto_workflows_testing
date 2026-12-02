@@ -1,4 +1,6 @@
-.PHONY: health workflows restart import-new
+.PHONY: health workflows restart import-new wait-ready execute test-intake
+
+BROKER_PORT ?= 5680
 
 health:
 	curl -fsS http://localhost:5679/healthz
@@ -13,3 +15,14 @@ restart:
 import-new:
 	@test -n "$(FILE)" || { echo "Usage: make import-new FILE=workflows/file.json"; exit 1; }
 	python3 scripts/import-workflow.py "$(FILE)"
+
+wait-ready:
+	curl -fsS --retry 15 --retry-all-errors --retry-delay 2 --max-time 3 http://localhost:5679/healthz
+	@echo
+
+execute:
+	@test -n "$(ID)" || { echo "Usage: make execute ID=workflow-id"; exit 1; }
+	docker compose exec -T -e N8N_RUNNERS_BROKER_PORT=$(BROKER_PORT) n8n n8n execute --id="$(ID)"
+
+test-intake:
+	python3 scripts/test-engineering-intake.py

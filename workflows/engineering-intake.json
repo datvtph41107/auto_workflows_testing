@@ -1,0 +1,191 @@
+{
+  "name": "Engineering Intake v0.1",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "engineering-intake",
+        "authentication": "none",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "03000000-0000-4000-8000-000000000001",
+      "name": "Receive Requirement",
+      "webhookId": "03000000-0000-4000-8000-000000000010"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "03000000-0000-4000-8000-000000000011",
+              "leftValue": "={{ $json.body != null && typeof $json.body.request_id === 'string' && $json.body.request_id.trim().length > 0 && typeof $json.body.title === 'string' && $json.body.title.trim().length > 0 && typeof $json.body.description === 'string' && $json.body.description.trim().length > 0 && $json.body.department === 'engineering' }}",
+              "rightValue": "=",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        224,
+        0
+      ],
+      "id": "03000000-0000-4000-8000-000000000002",
+      "name": "Validate Requirement"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "03000000-0000-4000-8000-000000000020",
+              "name": "request_id",
+              "type": "string",
+              "value": "={{ $json.body.request_id.trim() }}"
+            },
+            {
+              "id": "03000000-0000-4000-8000-000000000021",
+              "name": "title",
+              "type": "string",
+              "value": "={{ $json.body.title.trim() }}"
+            },
+            {
+              "id": "03000000-0000-4000-8000-000000000022",
+              "name": "description",
+              "type": "string",
+              "value": "={{ $json.body.description.trim() }}"
+            },
+            {
+              "id": "03000000-0000-4000-8000-000000000023",
+              "name": "department",
+              "type": "string",
+              "value": "={{ $json.body.department }}"
+            },
+            {
+              "id": "03000000-0000-4000-8000-000000000024",
+              "name": "status",
+              "type": "string",
+              "value": "pending"
+            },
+            {
+              "id": "03000000-0000-4000-8000-000000000025",
+              "name": "source",
+              "type": "string",
+              "value": "webhook"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        448,
+        -96
+      ],
+      "id": "03000000-0000-4000-8000-000000000003",
+      "name": "Normalize Requirement"
+    },
+    {
+      "parameters": {
+        "respondWith": "firstIncomingItem",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        672,
+        -96
+      ],
+      "id": "03000000-0000-4000-8000-000000000004",
+      "name": "Respond Accepted"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"error\":\"invalid_requirement\",\"message\":\"request_id, title and description must be non-empty strings; department must be engineering\"}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        448,
+        128
+      ],
+      "id": "03000000-0000-4000-8000-000000000005",
+      "name": "Respond Invalid"
+    }
+  ],
+  "connections": {
+    "Receive Requirement": {
+      "main": [
+        [
+          {
+            "node": "Validate Requirement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Requirement": {
+      "main": [
+        [
+          {
+            "node": "Normalize Requirement",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Invalid",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Requirement": {
+      "main": [
+        [
+          {
+            "node": "Respond Accepted",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  }
+}

@@ -1,6 +1,5 @@
-# Handoff — M02
+# Handoff — M03.01
 Date: 2026-12-02
-- M01 complete; learner explicitly selected A Engineering, JSON-first. REQ-002 intake first slice approved direction; no external write.
-- M02.01 prepared: Makefile and scripts/import-workflow.py, source checked exact n8n@2.49.9. No local execution yet; script is new-copy import only, refuses top-level IDs, no auto publish. Existing Compose unchanged.
-- Next: docs/labs/M02.md: record workflow IDs and health, restart, verify persistence, import LAB-002 CLI Check once, execute by actual new ID and record output or blocker. Original workflows untouched by assistant.
-- After gate M03 JSON-first webhook implementation. No credential, production, GitHub Issues or Figma/AI yet. Main unchanged.
+- M02 PASS: learner CLI import, restart persistence, health ok, CLI execute successful on broker 5680; no raw tokens stored. See M02.md. Compose unchanged.
+- M03.01 definition and synthetic fixtures/smoke script committed; static graph and node schemas reviewed, no local runtime executed by assistant. Next ONLY: pull, make wait-ready, make import-new FILE=workflows/engineering-intake.json once, deliberate local-only Publish by learner, curl and make test-intake. Report actual results. See docs/labs/M03-01.md.
+- No GitHub issues, AI, DB business, public deployment or credentials. Main unchanged. M03.02 only after intake gate.
