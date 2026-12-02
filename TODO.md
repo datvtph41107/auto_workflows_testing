@@ -28,6 +28,7 @@
 - [x] M03.01a Build JSON workflow, synthetic fixtures and smoke test; inspect exact node versions.
 - [x] M03.01-W1 Điều chỉnh phương pháp theo yêu cầu người học; ADR-002 + DEV-01, update agent/guide.
 - [x] M03.01-W2 Optional read-only review-workflow.py; 5/5 synthetic checks in assistant sandbox, live export pending.
+- [ ] M03.01-T1 Trial n8n-as-code extension on one existing unpublished workflow; read-only API/list/pull, check fidelity; docs/research/N8N-COMMUNITY-TOOLS.md. No migration until verified.
 - [ ] M03.01b Mở workflow hiện có hoặc import một lần qua GUI; test input/output và hai nhánh, kiểm tra 8 HTTP cases (manual hoặc smoke script); publish local khi cần. Xem docs/labs/M03-01.md.
 - [ ] M03.01-W3 Khi có thay đổi có chủ đích, review GUI export và reconcile với Git; không yêu cầu sửa giả để đủ checklist.
 - [ ] M03.02 Evaluate GitHub issue integration after intake gate; no external writes yet.
