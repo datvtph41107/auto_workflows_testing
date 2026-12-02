@@ -1,16 +1,7 @@
-# Handoff — M01.05
-
-Ngày: 2026-12-02
-
-## Baseline
-- Người học báo 8/8 bước môi trường và 8/8 bước Manual Trigger/Edit Fields hoàn thành.
-- Local Docker đã chọn; workflow LAB-001 Manual Data đã lưu theo báo cáo.
-- Chưa có output gốc version/health, actual JSON, execution ID hoặc ảnh UI. Không coi checklist là kiểm chứng độc lập; M01.01–04 còn mở để bổ sung evidence.
-- Không AI, MCP, external credential, API hoặc database nghiệp vụ.
-
-## Next
-M01.05: thực hiện docs/labs/M01-05.md trên workflow hiện tại; thêm Normalize Work Item, chạy case A/B, kiểm tra lỗi có kiểm soát và khôi phục. Gửi actual JSON, lỗi/trạng thái, version/health và ID nếu có; không gửi credential.
-M01.06 chỉ mở sau khi thu được evidence; sau đó M01.07 chọn dây chuyền đầu tiên. Không thay main hoặc chuyển phase.
-
-## Open decisions
-Business workflow, provider AI, database, MCP, plugin và production chưa chọn.
+# Handoff — M01.05a
+Date: 2026-12-02
+- Learner supplied n8n 2.49.9 and health HTTP 200; M01.02 accepted. Manual Trigger empty item learner-observed; M01.03 accepted.
+- Learner reports M01.05 10/10 steps; Normalize Success in 8ms but title null and label missing separator space. Exact run (failure/recovery) unknown. No execution ID.
+- Read source at exact n8n tag; null behavior plausible; no direct local access or exact engine trace.
+- Next ONLY: follow docs/labs/M01-05-RESULT.md; restore mapping, test A/B, IF boolean title validation and Stop And Error false branch, verify intentional invalid and recovered runs. Send actual evidence and concept explanation. M01.06 export after acceptance.
+- Main unchanged; no external integrations, provider, data platform or business workflow selected.
