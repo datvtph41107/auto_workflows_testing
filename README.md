@@ -2,7 +2,7 @@
 
 Phòng thực hành xây dựng hệ thống tự động hóa công việc và vận hành doanh nghiệp có sự phối hợp của con người, phần mềm, dữ liệu và AI.
 
-**Trạng thái:** M03.01 — Engineering Intake. M01/M02 hoàn thành theo evidence; workflow JSON và smoke suite đã chuẩn bị, chờ chạy local. Chưa có agent runtime hoặc tích hợp thật.
+**Trạng thái:** WF-00 — GitHub Bridge Probe. M01/M02 pass; M03.01 chưa xác minh runtime, tạm hoãn theo hướng mới. ChatGPT ↔ GitHub verified; n8n bridge local test pending. [REQ-003](docs/requirements/REQ-003.md) · [WF-00](docs/labs/WF-00.md).
 
 **Phương pháp:** GUI-native, code-assisted, Git-versioned ([ADR-002](docs/decisions/ADR-002.md), [quy trình thay đổi](docs/operations/WORKFLOW-CHANGE-CONTROL.md)). n8n là workspace chính; JSON/CLI hỗ trợ khi cần, không bắt buộc.
 
@@ -12,7 +12,7 @@ Phòng thực hành xây dựng hệ thống tự động hóa công việc và 
 3. Xem [TODO.md](TODO.md) để biết duy nhất công việc đang mở.
 4. Đọc [handoff](.agent/HANDOFF.md) và [phương pháp làm việc](docs/WORKING-METHOD.md).
 5. Đọc [M01.01 — môi trường và khái niệm](docs/labs/M01-01.md).
-6. Thực hành theo [LAB-001](docs/labs/LAB-001.md), [M01.06 — Workflow JSON & Git](docs/labs/M01-06.md) đã thực hành; [REQ-002 — Engineering intake](docs/requirements/REQ-002.md) đã duyệt; [M02](docs/labs/M02.md) hoàn thành; hiện tại [M03.01](docs/labs/M03-01.md).
+6. Thực hành theo [LAB-001](docs/labs/LAB-001.md), [M01.06 — Workflow JSON & Git](docs/labs/M01-06.md) đã thực hành; [REQ-002 — Engineering intake](docs/requirements/REQ-002.md) đã duyệt; [M02](docs/labs/M02.md) hoàn thành; [M03.01](docs/labs/M03-01.md) tạm hoãn; hiện tại [WF-00](docs/labs/WF-00.md).
 
 ## Đích đến
 Khả năng tự thiết kế, thực hiện, kiểm chứng và vận hành dây chuyền từ yêu cầu tới kết quả: phát triển web, thiết kế, marketing, quảng cáo, CRM, nhập liệu, thu chi và báo cáo. Không mặc định n8n, Supabase, MCP hoặc multi-agent là bắt buộc.

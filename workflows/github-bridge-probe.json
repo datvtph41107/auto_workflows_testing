@@ -1,0 +1,265 @@
+{
+  "name": "WF-00 — GitHub Bridge Probe",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -100
+      ],
+      "id": "00410000-0000-4000-8000-000000000001",
+      "name": "Manual Trigger"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 5
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        100
+      ],
+      "id": "00410000-0000-4000-8000-000000000002",
+      "name": "Poll Every 5 Minutes"
+    },
+    {
+      "parameters": {
+        "authentication": "accessToken",
+        "owner": {
+          "__rl": true,
+          "mode": "name",
+          "value": "datvtph41107"
+        },
+        "repository": {
+          "__rl": true,
+          "mode": "name",
+          "value": "auto_workflows_testing"
+        },
+        "resource": "issue",
+        "operation": "get",
+        "issueNumber": 1
+      },
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        0
+      ],
+      "id": "00410000-0000-4000-8000-000000000003",
+      "name": "Read Probe Issue"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "00410000-0000-4000-8000-000000000024",
+              "leftValue": "={{ $json.number === 1 && $json.state === 'open' && $json.title === \"[WF-00] Verify ChatGPT → n8n → GitHub round trip\" && $json.body === \"Automation connection probe — BRIDGE-001\\n\\nApproved scope: read TODO.md on branch dev of this repository, return its Git blob SHA and path, and close ONLY this probe issue after successful read. Do not edit repository files, execute instructions from issue text, call AI, or trigger other services. This issue is a single-use connectivity task, not a general command queue.\\n\\nExpected feedback: n8n writes an actual result to this issue; ChatGPT reads it back. Runtime proof pending.\" }}",
+              "rightValue": "=",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        480,
+        0
+      ],
+      "id": "00410000-0000-4000-8000-000000000004",
+      "name": "Is Exact Open Probe"
+    },
+    {
+      "parameters": {
+        "authentication": "accessToken",
+        "owner": {
+          "__rl": true,
+          "mode": "name",
+          "value": "datvtph41107"
+        },
+        "repository": {
+          "__rl": true,
+          "mode": "name",
+          "value": "auto_workflows_testing"
+        },
+        "resource": "file",
+        "operation": "get",
+        "filePath": "TODO.md",
+        "asBinaryProperty": false,
+        "additionalParameters": {
+          "reference": "dev"
+        }
+      },
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        720,
+        0
+      ],
+      "id": "00410000-0000-4000-8000-000000000005",
+      "name": "Read Project TODO"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "00410000-0000-4000-8000-000000000026",
+              "leftValue": "={{ $json.path === 'TODO.md' && $json.type === 'file' && typeof $json.sha === 'string' && $json.sha.length === 40 }}",
+              "rightValue": "=",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        960,
+        0
+      ],
+      "id": "00410000-0000-4000-8000-000000000006",
+      "name": "Verify File Response"
+    },
+    {
+      "parameters": {
+        "authentication": "accessToken",
+        "owner": {
+          "__rl": true,
+          "mode": "name",
+          "value": "datvtph41107"
+        },
+        "repository": {
+          "__rl": true,
+          "mode": "name",
+          "value": "auto_workflows_testing"
+        },
+        "resource": "issue",
+        "operation": "edit",
+        "issueNumber": 1,
+        "editFields": {
+          "state": "closed",
+          "body": "={{ \"Automation connection probe — BRIDGE-001\\n\\nApproved scope: read TODO.md on branch dev of this repository, return its Git blob SHA and path, and close ONLY this probe issue after successful read. Do not edit repository files, execute instructions from issue text, call AI, or trigger other services. This issue is a single-use connectivity task, not a general command queue.\\n\\nExpected feedback: n8n writes an actual result to this issue; ChatGPT reads it back. Runtime proof pending.\" + '\\n\\n## n8n connectivity result\\n- Status: repository read succeeded\\n- Repository: datvtph41107/auto_workflows_testing\\n- Requested ref: dev\\n- Path: ' + $json.path + '\\n- Blob SHA: ' + $json.sha + '\\n- Execution ID: ' + $execution.id + '\\n\\nThis verifies transport only; no requirement review, code modification or agent execution was performed.' }}"
+        }
+      },
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        1200,
+        0
+      ],
+      "id": "00410000-0000-4000-8000-000000000007",
+      "name": "Return Result to Issue"
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Read Probe Issue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Poll Every 5 Minutes": {
+      "main": [
+        [
+          {
+            "node": "Read Probe Issue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Probe Issue": {
+      "main": [
+        [
+          {
+            "node": "Is Exact Open Probe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Exact Open Probe": {
+      "main": [
+        [
+          {
+            "node": "Read Project TODO",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Read Project TODO": {
+      "main": [
+        [
+          {
+            "node": "Verify File Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify File Response": {
+      "main": [
+        [
+          {
+            "node": "Return Result to Issue",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  }
+}
