@@ -14,8 +14,8 @@
 - [x] M01.02 Local n8n 2.49.9, HTTP 200 /healthz theo output người học cung cấp; xem docs/labs/M01-01.md.
 - [x] M01.03 Manual Trigger: người học xác nhận quan sát 1 item rỗng (không có JSON gốc).
 - [ ] M01.04 Thêm Edit Fields, kiểm tra input/output (người học báo hoàn thành; actual JSON chưa gửi).
-- [ ] M01.05 Chạy lại với input khác và xem execution; 10/10 thao tác reported, actual Success/null title không đủ xác nhận recovery. M01.05a: người học xác nhận Stop And Error thất bại và recovery thành công; actual recovery JSON/IDs còn thiếu, đối chiếu trong M01.06. Xem docs/labs/M01-05-RESULT.md.
-- [ ] M01.06 Đã export local và đối chiếu graph 5 node/4 kết nối từ output người học; còn review toàn bộ parameters/metadata/secrets, commit JSON portable trên dev, import bản sao và đối chiếu output. Xem docs/labs/M01-06.md.
+- [ ] M01.05 Chạy lại với input khác và xem execution; 10/10 thao tác reported, actual Success/null title không đủ xác nhận recovery. M01.05a: người học xác nhận Stop And Error thất bại và recovery thành công; full export xác nhận restored mapping/IF/Stop And Error; actual recovery output còn thiếu. Xem docs/labs/M01-05-RESULT.md.
+- [ ] M01.06 Đã review JSON đầy đủ và version workflow portable trên dev; còn import bản sao thay title bằng code, đối chiếu actual output và original intact. Xem docs/labs/M01-06.md.
 - [ ] M01.07 Chốt dây chuyền nghiệp vụ đầu tiên với người học.
 
 ## Backlog

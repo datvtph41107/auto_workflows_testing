@@ -1,0 +1,191 @@
+{
+    "name": "LAB-001 Manual Data",
+    "nodes": [
+        {
+            "parameters": {
+                "assignments": {
+                    "assignments": [
+                        {
+                            "id": "49bd435c-2f3e-4b6f-a9ad-99aa16d55ebb",
+                            "name": "title",
+                            "value": "  Second request  ",
+                            "type": "string"
+                        },
+                        {
+                            "id": "9d266801-4dbb-4bd9-ac59-1d3c3529cde8",
+                            "name": "status",
+                            "value": "pending",
+                            "type": "string"
+                        },
+                        {
+                            "id": "636e61b1-6d41-4e83-bc40-909b6b68c75d",
+                            "name": "source",
+                            "value": "manual",
+                            "type": "string"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.set",
+            "typeVersion": 3.5,
+            "position": [
+                224,
+                0
+            ],
+            "id": "b2bac141-c684-426c-ba44-2ba51d3d1c3d",
+            "name": "Prepare Work Item"
+        },
+        {
+            "parameters": {
+                "assignments": {
+                    "assignments": [
+                        {
+                            "id": "a5048974-aaec-4613-80c3-3b228b14d485",
+                            "name": "=title",
+                            "value": "={{ $json.title.trim() }}",
+                            "type": "string"
+                        },
+                        {
+                            "id": "fa09a05c-fb3e-4816-a1cb-23f69108054d",
+                            "name": "=status",
+                            "value": "={{ $json.status }}",
+                            "type": "string"
+                        },
+                        {
+                            "id": "daf17dec-ac52-413d-a146-aab10c5153d9",
+                            "name": "=source",
+                            "value": "={{ $json.source }}",
+                            "type": "string"
+                        },
+                        {
+                            "id": "4c4785da-3cff-4b97-ae59-ab85afcad5f6",
+                            "name": "=label",
+                            "value": "={{ '[' + $json.status + '] ' + $json.title.trim() }}",
+                            "type": "string"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.set",
+            "typeVersion": 3.5,
+            "position": [
+                448,
+                0
+            ],
+            "id": "c6680377-8252-4ff7-869f-80bea20754ed",
+            "name": "Normalize Work Item"
+        },
+        {
+            "parameters": {
+                "errorMessage": "LAB-001: title must be a non-empty string"
+            },
+            "type": "n8n-nodes-base.stopAndError",
+            "typeVersion": 1,
+            "position": [
+                784,
+                96
+            ],
+            "id": "ddc9202a-994f-40cd-a562-afcb53e016cf",
+            "name": "Stop and Error"
+        },
+        {
+            "parameters": {},
+            "type": "n8n-nodes-base.manualTrigger",
+            "typeVersion": 1,
+            "position": [
+                0,
+                0
+            ],
+            "id": "b6e74daf-f28a-4a55-8e31-334c514a66d4",
+            "name": "Manual Trigger"
+        },
+        {
+            "parameters": {
+                "conditions": {
+                    "options": {
+                        "caseSensitive": true,
+                        "leftValue": "",
+                        "typeValidation": "strict",
+                        "version": 4
+                    },
+                    "conditions": [
+                        {
+                            "id": "4ce265a2-8f39-4d79-bf2a-14076261cf00",
+                            "leftValue": "={{ typeof $json.title === 'string' && $json.title.trim().length > 0 }}",
+                            "rightValue": "=",
+                            "operator": {
+                                "type": "boolean",
+                                "operation": "true",
+                                "singleValue": true
+                            }
+                        }
+                    ],
+                    "combinator": "and"
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.if",
+            "typeVersion": 2.4,
+            "position": [
+                672,
+                0
+            ],
+            "id": "700395fd-1d39-46ae-857a-5f3c51f9c1a5",
+            "name": "Validate Work Item"
+        }
+    ],
+    "connections": {
+        "Prepare Work Item": {
+            "main": [
+                [
+                    {
+                        "node": "Normalize Work Item",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Normalize Work Item": {
+            "main": [
+                [
+                    {
+                        "node": "Validate Work Item",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Manual Trigger": {
+            "main": [
+                [
+                    {
+                        "node": "Prepare Work Item",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Validate Work Item": {
+            "main": [
+                [],
+                [
+                    {
+                        "node": "Stop and Error",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        }
+    },
+    "active": false,
+    "settings": {
+        "executionOrder": "v1",
+        "binaryMode": "separate"
+    }
+}

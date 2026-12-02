@@ -29,3 +29,6 @@ Learner confirms intentional Stop And Error produced failure and restored workfl
 
 ## Gate
 M01.05 behavioral recovery reported complete; full acceptance evidence pending during M01.06. No external calls or AI. M01.01 understanding and M01.04 direct earlier output remain pending; M01.03 one empty item explicitly observed by learner and accepted as learner observation. No production claims.
+
+## Full export confirmation
+Learner-provided JSON confirms both Set nodes typeVersion 3.5, restored mapping with title.trim() and label separator space, IF strict boolean true, false connected to Stop and Error. This establishes static configuration, not the exact evaluator branch in the earlier run. Runtime recovery remains learner-reported; see M01-06.md for import experiment.

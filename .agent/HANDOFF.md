@@ -1,6 +1,5 @@
-# Handoff — M01.06
+# Handoff — M01.06 import experiment
 Date: 2026-12-02
-- n8n 2.49.9 and HTTP 200 evidenced. Learner confirms intentional Stop And Error and recovery. Earlier null output preserved; recovery JSON and execution IDs still pending.
-- Learner exported LAB-001 Manual Data locally and supplied Python graph output: 5 nodes, 4 connections, Set 3.5, IF 2.4, manualTrigger and stopAndError 1. IF main[0] empty, main[1] to exact name Stop and Error. Graph matches intended topology.
-- Next ONLY: review complete sanitized workflow JSON (local file not accessible to AI; graph excerpt insufficient to verify parameters or secrets). See observed graph section in docs/labs/M01-06.md. Then commit portable JSON to dev and import as new manual-only copy; verify outputs and original intact. No publication, external credentials, fictitious export or automatic sync.
-- M01.01/04/05 final evidence to reconcile; M01.07 not started. Main unchanged.
+- Local n8n 2.49.9/HTTP 200 evidenced. Learner confirms intentional error and recovery; exact recovery JSON not yet supplied.
+- Full JSON supplied and reviewed: 5 nodes, 4 edges, restored mapping and strict IF, no credential/pin data. Portable definition versioned under workflows/lab-001-manual-data.json; no runtime mutation or automatic sync.
+- Next ONLY: pull dev, generate temporary code-edited copy as docs/labs/M01-06.md, import into NEW blank workflow (unpublished), run and supply actual output and confirm original remains intact. Close M01.06 only after actual import; reconcile earlier evidence then select M01.07. Main unchanged.
