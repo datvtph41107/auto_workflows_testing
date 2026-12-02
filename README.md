@@ -2,14 +2,15 @@
 
 Phòng thực hành xây dựng hệ thống tự động hóa công việc và vận hành doanh nghiệp có sự phối hợp của con người, phần mềm, dữ liệu và AI.
 
-**Trạng thái:** M00 — Foundation; chuẩn bị cho M01. Chưa có runtime, workflow đã chạy, agent runtime hoặc tích hợp thật.
+**Trạng thái:** M01.01 — Automation fundamentals; chuẩn bị môi trường local tùy chọn. Chưa có runtime, workflow đã chạy, agent runtime hoặc tích hợp thật.
 
 ## Bắt đầu
 1. Đọc [AGENTS.md](AGENTS.md) nếu là AI hỗ trợ.
 2. Đọc [requirement nền tảng](docs/requirements/REQ-001.md) và [roadmap](ROADMAP.md).
 3. Xem [TODO.md](TODO.md) để biết duy nhất công việc đang mở.
 4. Đọc [handoff](.agent/HANDOFF.md) và [phương pháp làm việc](docs/WORKING-METHOD.md).
-5. Thực hành theo [LAB-001](docs/labs/LAB-001.md) khi bắt đầu M01.
+5. Đọc [M01.01 — môi trường và khái niệm](docs/labs/M01-01.md).
+6. Thực hành theo [LAB-001](docs/labs/LAB-001.md) khi bắt đầu M01.
 
 ## Đích đến
 Khả năng tự thiết kế, thực hiện, kiểm chứng và vận hành dây chuyền từ yêu cầu tới kết quả: phát triển web, thiết kế, marketing, quảng cáo, CRM, nhập liệu, thu chi và báo cáo. Không mặc định n8n, Supabase, MCP hoặc multi-agent là bắt buộc.

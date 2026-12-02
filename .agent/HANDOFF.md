@@ -1,20 +1,17 @@
-# Handoff — M00
+# Handoff — M01.01
 
 Ngày: 2026-12-02
 
 ## Baseline
-- Repository được tạo để học và xây dựng automation, không phụ thuộc BDSPro.
-- Bộ tài liệu init được chuẩn bị; kiểm tra commit/branch trên GitHub trước khi tiếp tục.
-- Chưa cài n8n trong phạm vi project, chưa có execution ID, workflow export, API credential, agent runtime hoặc MCP server.
-- M01/LAB-001 là checkpoint thực hành đầu tiên; chưa chạy.
+- Người học báo đã clone thành công và yêu cầu tiếp tục; main/dev đã được xác minh ở checkpoint init a896eb6. Không quan sát được Git status local.
+- M00 đóng; M01.01 đang thực hiện. Tài liệu khái niệm và Compose local tùy chọn đã chuẩn bị.
+- Chưa chạy Docker, chưa quan sát runtime/health check, chưa có execution ID, chưa kết nối credential, AI hay MCP.
 
-## Next
-1. Người học đọc README, REQ-001, FIRST-WORKFLOW và chọn hướng thử.
-2. Dùng skill workflow-discovery; xác định input/output, cách làm thủ công, tiêu chí thành công.
-3. Dùng LAB-001 để tạo workflow Manual Trigger → Edit Fields, quan sát JSON.
-4. Ghi kết quả thật vào bản ghi lab và TODO; chỉ chuyển sang M02 khi hiểu và xác minh được.
+## Next — duy nhất M01.01
+1. Đọc docs/labs/M01-01.md; chọn cloud, local hoặc instance sẵn có. Đề xuất local Docker do môi trường WSL trước đây.
+2. Nếu chọn local, chạy preflight; nếu không có xung đột thì dùng Compose tùy chọn ở root. Gửi output đã lọc của Docker version, compose ps, n8n --version và health check.
+3. Sau bằng chứng đó, ghi lựa chọn và xác nhận M01.01/M01.02 theo tiêu chí thực tế; tiếp tục Manual Trigger của LAB-001. Không đánh dấu PASS trước.
 
 ## Open decisions
-- Cloud hay self-hosted: chưa chốt; cân nhắc quyền truy cập, phí, môi trường local.
-- Dây chuyền nghiệp vụ đầu tiên: đề xuất work intake nhưng chưa duyệt.
-- Model AI, database, MCP client, plugin, deployment: chưa chọn.
+- Môi trường local đề xuất, chưa xác nhận đã chạy.
+- Dây chuyền nghiệp vụ, AI provider, database, MCP, plugin, production chưa chọn.

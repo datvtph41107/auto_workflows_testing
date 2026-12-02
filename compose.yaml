@@ -1,0 +1,17 @@
+# Optional local lab only. No AI assistant sandbox or external services.
+name: auto-workflows-testing
+
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:2.49.9
+    ports:
+      - "127.0.0.1:5679:5678"
+    environment:
+      TZ: Asia/Ho_Chi_Minh
+      GENERIC_TIMEZONE: Asia/Ho_Chi_Minh
+      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+volumes:
+  n8n_data:
