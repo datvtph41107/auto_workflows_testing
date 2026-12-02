@@ -1,0 +1,15 @@
+# Lab result — LAB-xxx
+- Date / environment / version:
+- Requirement and goal:
+- Input (synthetic):
+- Steps executed:
+- Expected output:
+- Actual output (redacted):
+- Execution ID / status:
+- Failure scenario / observed behavior:
+- Evidence path / screenshot (redacted):
+- Cost / limitations:
+- Cleanup / rollback:
+- Result: NOT RUN | PASS | FAIL | BLOCKED
+- What the learner can explain:
+- Next task:

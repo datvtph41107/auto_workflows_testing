@@ -1,0 +1,15 @@
+# Session record
+- Date / branch / commit before:
+- Active task ID / requirement:
+- Goal and scope:
+- Observed baseline:
+- Evidence / links / versions:
+- Options and decision:
+- Actions performed (exact commands or UI steps):
+- Expected output:
+- Actual output / execution ID (redacted):
+- Failure cases and rollback:
+- Result: NOT RUN | PASS | FAIL | BLOCKED
+- Cost / limitations:
+- Changed files / commit after:
+- Next task / required user decision:

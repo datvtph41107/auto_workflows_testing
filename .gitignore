@@ -1,0 +1,24 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials/
+secrets/
+.n8n/
+n8n_data/
+data/
+exports-private/
+*.sqlite
+*.sqlite-*
+*.db
+*.log
+node_modules/
+__pycache__/
+.venv/
+.DS_Store
+Thumbs.db
+# Review sanitized workflow exports manually before commit.
