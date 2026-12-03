@@ -1,5 +1,5 @@
-# Handoff — WF-01
-Date: 2026-12-02
-- WF-00 manual PASS, execution #53, 2.407s, issue #1 closed and blob SHA independently matched. Prior 403 missing repository permissions resolved; schedule/closed guard not tested. Keep WF-00 unpublished.
-- WF-01 definition authored: read current dev SHA once, retrieve nine selected docs, decode/aggregate using JS Code nodes. Next import once and reuse GitHub credential in HTTP Request and GitHub file nodes; execute manually and inspect actual one-item output. See docs/labs/WF-01.md. No local execution yet.
-- Next after gate: callable sub-workflow, dispatcher, structured AI requirement review. Figma ChatGPT account verified; no file-level or n8n Figma connection. Main and Compose unchanged. Earlier M03 and tool pilot deferred.
+# Handoff — WF-02
+Date: 2026-12-03
+- WF-01 manual PASS on learner excerpt; revision fb1bc1a, 9 documents, 18299 bytes, AGENTS blob matched Git tree. Full output and execution ID not available.
+- Add sub-workflow trigger to existing WF-01 GUI, preserve ID/credentials. Tracked definition updated; do not reimport. WF-02 definition ready; import once, bind existing child, verify context step, configure OpenAI key only locally, run one bounded structured review. See docs/labs/WF-02.md. No API call by assistant. Human approval always required.
+- Next dispatcher after actual AI review. Figma ChatGPT account verified only. No code execution or external design changes. Main/Compose unchanged.

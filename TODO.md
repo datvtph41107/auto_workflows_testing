@@ -1,6 +1,6 @@
 # TODO — Current work
 
-**Current phase: WF-01 — Project Context (REQ-003). M03.01 remaining work deferred by user direction.** Chỉ mở một bài thực hành tại một thời điểm.
+**Current phase: WF-02 — AI Requirement Review (REQ-003). M03.01 remaining work deferred by user direction.** Chỉ mở một bài thực hành tại một thời điểm.
 
 ## M00 — foundation
 - [x] M00.01 Xác định mục tiêu nghiên cứu và phạm vi (README, REQ-001).
@@ -44,6 +44,12 @@ M04–M11 xem ROADMAP.md. Tách task chi tiết khi phase được mở, không 
 
 ## WF-01 — Project Context
 - [x] WF-01.01 Author pinned-revision context workflow with nine documents; inspect upstream node/runner source.
-- [ ] WF-01.02 Import once, reuse GitHub credential in two nodes, execute and verify one decoded context package.
-- [ ] WF-01.03 Expose as sub-workflow after runtime verification; integrate dispatcher and AI review.
+- [x] WF-01.02 Import once, reuse GitHub credential in two nodes, execute and verify one decoded context package.
+- [ ] WF-01.03 Add trigger on existing local WF-01; verify parent call (definition updated).
 - [ ] Figma file-level access and n8n Figma service integration (ChatGPT account connection verified only).
+
+## WF-02 — AI Requirement Review
+- [x] WF-02.01 Build structured review definition and quote checks, no automatic approval.
+- [ ] WF-02.02 Bind local WF-01 ID and verify sub-workflow call.
+- [ ] WF-02.03 Configure OpenAI credential and run one review; verify output and usage.
+- [ ] WF-02.04 Review findings/task plan manually; then design controlled dispatcher.

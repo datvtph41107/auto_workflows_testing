@@ -88,6 +88,19 @@
       ],
       "id": "01010000-0000-4000-8000-000000000005",
       "name": "Assemble Project Context"
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        180
+      ],
+      "id": "01010000-0000-4000-8000-000000000006",
+      "name": "When Executed by Another Workflow"
     }
   ],
   "connections": {
@@ -129,6 +142,17 @@
         [
           {
             "node": "Assemble Project Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Resolve Project Revision",
             "type": "main",
             "index": 0
           }
