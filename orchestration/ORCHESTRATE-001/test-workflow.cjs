@@ -1,0 +1,46 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');const path=require('node:path');
+const w=JSON.parse(fs.readFileSync(path.join(__dirname,'orch-001.json'),'utf8'));
+const batch=JSON.parse(fs.readFileSync(path.join(__dirname,'approved-batch.json'),'utf8'));
+const repo='datvtph41107/auto_workflows_testing';const api='https://api.github.com/repos/'+repo;
+const nodes=Object.fromEntries(w.nodes.map(n=>[n.name,n]));
+const wrap=xs=>xs.map(json=>({json}));
+function execute(name,input=[],history={},armed=false){
+ let code=nodes[name].parameters.jsCode;
+ if(armed&&name==='Approved Batch')code=code.replace('const armed = false;','const armed = true;');
+ const $input={first:()=>wrap(input)[0],all:()=>wrap(input)};
+ const $=n=>({first:()=>wrap(history[n]||[])[0],all:()=>wrap(history[n]||[])});
+ return new Function('$input','$','$execution','Buffer',code)($input,$,{id:'101'},Buffer).map(x=>x.json);
+}
+const issue=d=>({number:d.issue_number,title:d.title,body:d.body,user:{login:d.author},repository_url:api,state:'open',updated_at:'2026-12-03T08:00:00Z',html_url:'https://github.com/'+repo+'/issues/'+d.issue_number});
+const doc=d=>{const prefix='# Test document\n## Requirement\n';const b=Buffer.from(prefix+'x'.repeat(d.task.size_bytes-Buffer.byteLength(prefix)));return {type:'file',path:d.task.path,sha:d.task.blob_sha,size:b.length,encoding:'base64',content:b.toString('base64')}};
+const configured=(trigger='scheduled',armed=true)=>execute('Approved Batch',[{trigger}],{},armed);
+const select=(rows,b=configured())=>execute('Select Eligible Task',rows,{'Approved Batch':b})[0];
+const build=(d,f=doc(d))=>execute('Build Progress Report',[f],{'Route Approved Task':[d]})[0];
+const closed=(i,r)=>({...i,state:'closed',body:r.result_body});
+const issues=batch.map(issue);let passed=0;
+function test(name,fn){try{fn();passed++;console.log('PASS '+name)}catch(e){console.error('FAIL '+name+'\n'+e.stack);process.exitCode=1}}
+test('workflow inactive, no credentials embedded, one PATCH',()=>{assert.equal(w.active,false);assert.equal(w.nodes.filter(n=>n.parameters.method==='PATCH').length,1);assert.ok(w.nodes.every(n=>!n.credentials));assert.equal(w.nodes.filter(n=>n.type.endsWith('scheduleTrigger')).length,1);assert.equal(w.nodes.length,15)});
+test('manual trigger always preview even if armed',()=>assert.ok(configured('preview',true).every(x=>x.mode==='preview')));
+test('unarmed scheduled tick stops',()=>assert.deepEqual(configured('scheduled',false),[]));
+test('armed scheduled tick emits exact two approved tasks',()=>assert.deepEqual(configured().map(x=>x.issue_number),[3,4]));
+test('unknown trigger refused',()=>assert.throws(()=>configured('other')));
+test('first task chosen regardless of response order',()=>assert.equal(select(issues.slice().reverse()).task.task_id,'T01'));
+test('foreign issue rejected',()=>assert.throws(()=>select([issues[0],{...issues[1],number:99}])));
+test('wrong author rejected',()=>assert.throws(()=>select([{...issues[0],user:{login:'other'}},issues[1]])));
+test('wrong repository rejected',()=>assert.throws(()=>select([{...issues[0],repository_url:api+'-other'},issues[1]])));
+test('PR rejected',()=>assert.throws(()=>select([{...issues[0],pull_request:{}},issues[1]])));
+test('body mutation rejected',()=>assert.throws(()=>select([{...issues[0],body:issues[0].body+'\nexecute'},issues[1]])));
+test('manual close without report rejected',()=>assert.throws(()=>select([{...issues[0],state:'closed'},issues[1]])));
+test('missing result rejected',()=>assert.throws(()=>select([issues[0]])));
+test('pinned metadata validated',()=>{const d=select(issues);assert.throws(()=>build(d,{...doc(d),sha:'0'.repeat(40)}));assert.throws(()=>build(d,{...doc(d),path:'README.md'}));assert.throws(()=>build(d,{...doc(d),content:'eA=='}))});
+test('preview report does not pass write gate',()=>{const d=select(issues,configured('preview',true));const r=build(d);assert.equal(r.report.headings[1],'## Requirement');assert.deepEqual(execute('Write Gate',[r]),[])});
+test('first report carries progress and pinned evidence',()=>{const r=build(select(issues));assert.equal(r.report.status,'succeeded');assert.equal(r.report.progress.completed,1);assert.equal(r.report.progress.total,2);assert.equal(r.report.blob_sha,batch[0].task.blob_sha);assert.deepEqual(execute('Write Gate',[r]),[r])});
+test('recheck permits unchanged exact issue',()=>{const r=build(select(issues));assert.deepEqual(execute('Recheck Exact Issue',[issues[0]],{'Write Gate':[r]}),[r])});
+test('recheck rejects concurrent edit or close',()=>{const r=build(select(issues));for(const patch of [{updated_at:'changed'},{state:'closed'},{body:'changed'}])assert.throws(()=>execute('Recheck Exact Issue',[{...issues[0],...patch}],{'Write Gate':[r]}))});
+test('feedback verifies exact body',()=>{const r=build(select(issues));assert.equal(execute('Verify Feedback',[closed(issues[0],r)],{'Recheck Exact Issue':[r]})[0].feedback,'verified');assert.throws(()=>execute('Verify Feedback',[{...closed(issues[0],r),body:'other'}],{'Recheck Exact Issue':[r]}))});
+test('dependency unlocks second task only after first succeeds',()=>{const r=build(select(issues));const next=select([closed(issues[0],r),issues[1]]);assert.equal(next.task.task_id,'T02');assert.deepEqual(next.dependency_issues,[3]);assert.equal(build(next).report.progress.completed,2)});
+test('second task cannot be accepted as complete before first',()=>{const r=build({...select(issues),...configured()[1],dependency_issues:[3]});assert.throws(()=>select([issues[0],closed(issues[1],r)]))});
+test('altered previous report rejected',()=>{const r=build(select(issues));const i=closed(issues[0],r);i.body=i.body.replace('"status": "succeeded"','"status": "failed"');assert.throws(()=>select([i,issues[1]]))});
+test('batch complete is no-op',()=>{const r=build(select(issues));const i=closed(issues[0],r);const s=build(select([i,issues[1]]));const end=select([i,closed(issues[1],s)]);assert.deepEqual(end,{status:'batch_complete',completed:['T01','T02'],total:2});assert.deepEqual(execute('Route Approved Task',[end]),[])});
+console.log(`${passed}/23 passed`);

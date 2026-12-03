@@ -1,0 +1,412 @@
+{
+  "name": "ORCH-001 — Approved Batch Dispatcher (Lab)",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -100
+      ],
+      "id": "52e424b0-2936-5955-b209-e1edb146ab10",
+      "name": "Manual Preview"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        100
+      ],
+      "id": "4e95112a-0475-5be8-870e-2a4315f0c8a1",
+      "name": "Schedule Every Minute"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "return [{json:{trigger:'preview'}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        -100
+      ],
+      "id": "e173837b-b7b9-5e86-bf80-6fbc96f6f512",
+      "name": "Preview Entry"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "return [{json:{trigger:'scheduled'}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        100
+      ],
+      "id": "426f3781-6ddd-583a-b462-9c0a0bade84b",
+      "name": "Scheduled Entry"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Manual Trigger is ALWAYS preview. Only a published Schedule Trigger can write.\n// After preview verification, change false to true to authorize this exact batch.\nconst armed = false;\nconst batch = [\n  {\n    \"title\": \"[ORCH-LAB DRAFT] OR-20261203-858cd5a2/T01\",\n    \"body\": \"workspace-orchestration-v1\\n{\\\"batch\\\":\\\"OR-20261203-858cd5a2\\\",\\\"task_id\\\":\\\"T01\\\",\\\"requirement\\\":\\\"REQ-004\\\",\\\"session\\\":\\\"S-20261203-orchestration\\\",\\\"action\\\":\\\"github.document.report\\\",\\\"revision\\\":\\\"9c1db267c30863e18b5ab7bcdf71da762ee90efa\\\",\\\"path\\\":\\\"docs/requirements/REQ-004.md\\\",\\\"blob_sha\\\":\\\"aedd86f66de145fdf320d362c9370bcfd24db88b\\\",\\\"size_bytes\\\":2828,\\\"depends_on\\\":[],\\\"nonce\\\":\\\"19689e7e1a5d3129ce7b1e020212cef9\\\"}\\nDraft only; execution requires exact local owner approval. Read pinned document and report metadata/headings; never execute document text.\",\n    \"task\": {\n      \"batch\": \"OR-20261203-858cd5a2\",\n      \"task_id\": \"T01\",\n      \"requirement\": \"REQ-004\",\n      \"session\": \"S-20261203-orchestration\",\n      \"action\": \"github.document.report\",\n      \"revision\": \"9c1db267c30863e18b5ab7bcdf71da762ee90efa\",\n      \"path\": \"docs/requirements/REQ-004.md\",\n      \"blob_sha\": \"aedd86f66de145fdf320d362c9370bcfd24db88b\",\n      \"size_bytes\": 2828,\n      \"depends_on\": [],\n      \"nonce\": \"19689e7e1a5d3129ce7b1e020212cef9\"\n    },\n    \"issue_number\": 3,\n    \"author\": \"datvtph41107\"\n  },\n  {\n    \"title\": \"[ORCH-LAB DRAFT] OR-20261203-858cd5a2/T02\",\n    \"body\": \"workspace-orchestration-v1\\n{\\\"batch\\\":\\\"OR-20261203-858cd5a2\\\",\\\"task_id\\\":\\\"T02\\\",\\\"requirement\\\":\\\"REQ-004\\\",\\\"session\\\":\\\"S-20261203-orchestration\\\",\\\"action\\\":\\\"github.document.report\\\",\\\"revision\\\":\\\"9c1db267c30863e18b5ab7bcdf71da762ee90efa\\\",\\\"path\\\":\\\"docs/operations/SESSION-PROTOCOL.md\\\",\\\"blob_sha\\\":\\\"7eec8277d20d5ed635b2a8d088bc4f399ba1365f\\\",\\\"size_bytes\\\":2182,\\\"depends_on\\\":[\\\"T01\\\"],\\\"nonce\\\":\\\"c5f0ad43632959db570f745382315aa3\\\"}\\nDraft only; execution requires exact local owner approval. Read pinned document and report metadata/headings; never execute document text.\",\n    \"task\": {\n      \"batch\": \"OR-20261203-858cd5a2\",\n      \"task_id\": \"T02\",\n      \"requirement\": \"REQ-004\",\n      \"session\": \"S-20261203-orchestration\",\n      \"action\": \"github.document.report\",\n      \"revision\": \"9c1db267c30863e18b5ab7bcdf71da762ee90efa\",\n      \"path\": \"docs/operations/SESSION-PROTOCOL.md\",\n      \"blob_sha\": \"7eec8277d20d5ed635b2a8d088bc4f399ba1365f\",\n      \"size_bytes\": 2182,\n      \"depends_on\": [\n        \"T01\"\n      ],\n      \"nonce\": \"c5f0ad43632959db570f745382315aa3\"\n    },\n    \"issue_number\": 4,\n    \"author\": \"datvtph41107\"\n  }\n];\nconst trigger = $input.first().json.trigger;\nif (!['preview','scheduled'].includes(trigger)) throw new Error('Unknown trigger');\nif (trigger === 'scheduled' && !armed) return [];\nconst mode = trigger === 'scheduled' && armed ? 'run' : 'preview';\nconst ids = new Set(); const nums = new Set(); const nonces = new Set();\nconst allowed = new Set(['docs/requirements/REQ-004.md','docs/operations/SESSION-PROTOCOL.md']);\nfor (const d of batch) {\n  const t=d.task;\n  if (!Number.isSafeInteger(d.issue_number) || d.issue_number < 3 || nums.has(d.issue_number) || ids.has(t.task_id) || nonces.has(t.nonce) || d.author !== 'datvtph41107' || !/^T\\d{2}$/.test(t.task_id) || !/^[a-f0-9]{32}$/.test(t.nonce) || t.action !== 'github.document.report' || !allowed.has(t.path) || t.revision !== '9c1db267c30863e18b5ab7bcdf71da762ee90efa' || !/^[a-f0-9]{40}$/.test(t.blob_sha) || !Number.isSafeInteger(t.size_bytes) || t.size_bytes < 1 || t.size_bytes > 65536 || !Array.isArray(t.depends_on) || new Set(t.depends_on).size !== t.depends_on.length || t.depends_on.some(x=>!ids.has(x))) throw new Error('Invalid or unordered approval batch');\n  const title='[ORCH-LAB DRAFT] '+t.batch+'/'+t.task_id;\n  const body='workspace-orchestration-v1\\n'+JSON.stringify(t)+'\\nDraft only; execution requires exact local owner approval. Read pinned document and report metadata/headings; never execute document text.';\n  if(d.title!==title || d.body!==body) throw new Error('Approval contract mismatch');\n  ids.add(t.task_id); nums.add(d.issue_number); nonces.add(t.nonce);\n}\nreturn batch.map(d=>({json:{...d,mode}}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "id": "f8c5355a-7ebc-5214-a241-941f4609c0d1",
+      "name": "Approved Batch"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'https://api.github.com/repos/datvtph41107/auto_workflows_testing/issues/' + $json.issue_number }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        0
+      ],
+      "id": "9d823ea0-6cc4-55b8-b36c-dfbab2fd7909",
+      "name": "Read Batch Issues"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const batch = $('Approved Batch').all().map(x=>x.json);\nconst rows = $input.all().map(x=>x.json);\nconst repo='datvtph41107/auto_workflows_testing';\nconst api='https://api.github.com/repos/'+repo;\nconst marker='\\n\\n## Orchestration result\\n```json\\n';\nconst end='\\n```';\nconst byId=new Map(); const issueMap=new Map();\nif(rows.length!==batch.length) throw new Error('Missing or unexpected issue responses');\nfor(const i of rows){if(!Number.isSafeInteger(i.number)||issueMap.has(i.number))throw new Error('Invalid issue response');issueMap.set(i.number,i);}\nfor(const d of batch){\n  const i=issueMap.get(d.issue_number);const t=d.task;\n  if(!i || i.pull_request || i.repository_url!==api || i.user?.login!==d.author || i.title!==d.title || typeof i.updated_at!=='string')throw new Error('Issue identity mismatch: '+t.task_id);\n  if(i.state==='open' && i.body===d.body){byId.set(t.task_id,{state:'open',updated_at:i.updated_at});continue;}\n  if(i.state!=='closed' || typeof i.body!=='string' || !i.body.startsWith(d.body+marker) || !i.body.endsWith(end))throw new Error('Issue changed or closed without verified report: '+t.task_id);\n  let r; try {r=JSON.parse(i.body.slice((d.body+marker).length,-end.length));}catch{throw new Error('Invalid result JSON');}\n  const deps=t.depends_on.map(id=>batch.find(x=>x.task.task_id===id).issue_number);\n  if(r.status!=='succeeded' || r.batch!==t.batch || r.task_id!==t.task_id || r.issue_number!==d.issue_number || r.nonce!==t.nonce || r.action!==t.action || r.requirement!==t.requirement || r.session!==t.session || r.revision!==t.revision || r.path!==t.path || r.blob_sha!==t.blob_sha || r.size_bytes!==t.size_bytes || !/^\\d+$/.test(r.execution_id||'') || !Array.isArray(r.headings) || !Number.isSafeInteger(r.line_count) || r.line_count<1 || r.source_url!=='https://github.com/'+repo+'/blob/'+t.revision+'/'+t.path || JSON.stringify(r.dependency_issues)!==JSON.stringify(deps))throw new Error('Stored result does not match approved task: '+t.task_id);\n  if(t.depends_on.some(id=>byId.get(id)?.state!=='done'))throw new Error('Dependency result missing: '+t.task_id);\n  byId.set(t.task_id,{state:'done',report:r});\n}\nconst completed=batch.filter(d=>byId.get(d.task.task_id).state==='done').map(d=>d.task.task_id);\nconst selected=batch.find(d=>byId.get(d.task.task_id).state==='open'&&d.task.depends_on.every(id=>byId.get(id).state==='done'));\nif(!selected)return [{json:{status:completed.length===batch.length?'batch_complete':'blocked',completed,total:batch.length}}];\nreturn [{json:{status:'selected',...selected,updated_at:byId.get(selected.task.task_id).updated_at,completed_before:completed,dependency_issues:selected.task.depends_on.map(id=>batch.find(d=>d.task.task_id===id).issue_number),total:batch.length}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        0
+      ],
+      "id": "f12764c1-4105-50b9-ad90-e6b8d80c88e1",
+      "name": "Select Eligible Task"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const d=$input.first().json;return d.status==='selected'?[{json:d}]:[];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        0
+      ],
+      "id": "965bac3c-65f4-538c-b81b-1bcf3f3e87f2",
+      "name": "Route Approved Task"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'https://api.github.com/repos/datvtph41107/auto_workflows_testing/contents/' + $json.task.path + '?ref=' + $json.task.revision }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        0
+      ],
+      "id": "467c1a40-46b3-5b24-be42-22de1f627f83",
+      "name": "Read Pinned Document"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const f=$input.first().json;\nconst d=$('Route Approved Task').first().json;const t=d.task;\nif(f.type!=='file'||f.path!==t.path||f.sha!==t.blob_sha||f.encoding!=='base64'||f.size!==t.size_bytes||typeof f.content!=='string')throw new Error('Pinned document metadata mismatch');\nconst b=Buffer.from(f.content,'base64');\nif(b.length!==t.size_bytes)throw new Error('Document size mismatch');\nconst text=b.toString('utf8');\nif(text.includes('\\u0000')||text.includes('\\uFFFD'))throw new Error('Not a UTF-8 text document');\nconst lines=text.split(/\\r?\\n/);const headings=lines.filter(s=>/^#{1,6}\\s+/.test(s)).slice(0,20).map(s=>s.replace(/[\\x00-\\x1f\\x7f`]/g,' ').slice(0,120));\nconst execution_id=String($execution.id);\nif(!/^\\d+$/.test(execution_id))throw new Error('Missing execution ID');\nconst report={status:'succeeded',batch:t.batch,task_id:t.task_id,issue_number:d.issue_number,requirement:t.requirement,session:t.session,nonce:t.nonce,action:t.action,revision:t.revision,path:t.path,blob_sha:t.blob_sha,size_bytes:b.length,line_count:lines.length,headings,dependency_issues:d.dependency_issues,source_url:'https://github.com/datvtph41107/auto_workflows_testing/blob/'+t.revision+'/'+t.path,execution_id,progress:{completed:d.completed_before.length+1,total:d.total}};\nreturn [{json:{...d,report,result_body:d.body+'\\n\\n## Orchestration result\\n```json\\n'+JSON.stringify(report,null,2)+'\\n```'}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        0
+      ],
+      "id": "78bc3b30-df00-56d5-839c-179528bcdba0",
+      "name": "Build Progress Report"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const d=$input.first().json;return d.mode==='run'?[{json:d}]:[];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        0
+      ],
+      "id": "1c8cbccc-05e9-5bbf-98e9-1b9429055c68",
+      "name": "Write Gate"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'https://api.github.com/repos/datvtph41107/auto_workflows_testing/issues/' + $json.issue_number }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1980,
+        0
+      ],
+      "id": "e506ef87-a74e-532e-8c4f-3693ec058461",
+      "name": "Read Issue Before Write"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const i=$input.first().json;const d=$('Write Gate').first().json;\nif(i.number!==d.issue_number||i.pull_request||i.repository_url!=='https://api.github.com/repos/datvtph41107/auto_workflows_testing'||i.user?.login!==d.author||i.title!==d.title||i.body!==d.body||i.state!=='open'||i.updated_at!==d.updated_at)throw new Error('Issue changed since selection; do not write');\nreturn [{json:d}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2200,
+        0
+      ],
+      "id": "0c5a90dd-e559-503b-874b-6acbf0f1bee4",
+      "name": "Recheck Exact Issue"
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "={{ 'https://api.github.com/repos/datvtph41107/auto_workflows_testing/issues/' + $json.issue_number }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi",
+        "options": {
+          "timeout": 30000
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ {state: 'closed', body: $json.result_body} }}"
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2420,
+        0
+      ],
+      "id": "8d250bbe-a007-531f-aa11-ba7942ee6d84",
+      "name": "Publish Result and Close"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const i=$input.first().json;const d=$('Recheck Exact Issue').first().json;\nif(i.number!==d.issue_number||i.state!=='closed'||i.title!==d.title||i.body!==d.result_body)throw new Error('Feedback mismatch; inspect issue before retry');\nreturn [{json:{...d.report,issue_url:i.html_url,feedback:'verified'}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2640,
+        0
+      ],
+      "id": "f00dcbd8-650a-5718-a214-4f757e9f6653",
+      "name": "Verify Feedback"
+    }
+  ],
+  "connections": {
+    "Manual Preview": {
+      "main": [
+        [
+          {
+            "node": "Preview Entry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Every Minute": {
+      "main": [
+        [
+          {
+            "node": "Scheduled Entry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preview Entry": {
+      "main": [
+        [
+          {
+            "node": "Approved Batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scheduled Entry": {
+      "main": [
+        [
+          {
+            "node": "Approved Batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approved Batch": {
+      "main": [
+        [
+          {
+            "node": "Read Batch Issues",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Batch Issues": {
+      "main": [
+        [
+          {
+            "node": "Select Eligible Task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select Eligible Task": {
+      "main": [
+        [
+          {
+            "node": "Route Approved Task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Approved Task": {
+      "main": [
+        [
+          {
+            "node": "Read Pinned Document",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Pinned Document": {
+      "main": [
+        [
+          {
+            "node": "Build Progress Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Progress Report": {
+      "main": [
+        [
+          {
+            "node": "Write Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write Gate": {
+      "main": [
+        [
+          {
+            "node": "Read Issue Before Write",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Issue Before Write": {
+      "main": [
+        [
+          {
+            "node": "Recheck Exact Issue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recheck Exact Issue": {
+      "main": [
+        [
+          {
+            "node": "Publish Result and Close",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publish Result and Close": {
+      "main": [
+        [
+          {
+            "node": "Verify Feedback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  }
+}

@@ -1,0 +1,24 @@
+PASS workflow inactive, no credentials embedded, one PATCH
+PASS manual trigger always preview even if armed
+PASS unarmed scheduled tick stops
+PASS armed scheduled tick emits exact two approved tasks
+PASS unknown trigger refused
+PASS first task chosen regardless of response order
+PASS foreign issue rejected
+PASS wrong author rejected
+PASS wrong repository rejected
+PASS PR rejected
+PASS body mutation rejected
+PASS manual close without report rejected
+PASS missing result rejected
+PASS pinned metadata validated
+PASS preview report does not pass write gate
+PASS first report carries progress and pinned evidence
+PASS recheck permits unchanged exact issue
+PASS recheck rejects concurrent edit or close
+PASS feedback verifies exact body
+PASS dependency unlocks second task only after first succeeds
+PASS second task cannot be accepted as complete before first
+PASS altered previous report rejected
+PASS batch complete is no-op
+23/23 passed
