@@ -1,0 +1,4 @@
+# S-RESET-001
+Date: 2026-12-03. Core base: 378aaa6a60727e9c05ff5222bd8d6d4b507afaac. Requirement: REQ-004. Status: executing (local cleanup pending).
+User asks reset all existing lab workflows, rebuild clear setup/connect/access/permission/test, central project core and independent requirement sessions/subtasks. Approved direction: preserve prior evidence and Git history; delete lab workflows local only, keep environment. No paid API dependency. Non-goals: production deployment, new service access, agent execution.
+Evidence: pre-reset Git ref checked; last known seven workflow IDs in user logs. Prior manual roundtrip and context/sub-workflow successful per previous evidence. No new local execution observed. Next: private backup, delete old workflows via GUI, verify health and empty inventory, then SETUP-001.

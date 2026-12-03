@@ -1,4 +1,4 @@
-.PHONY: health workflows restart import-new wait-ready execute test-intake
+.PHONY: health workflows restart import-new wait-ready execute doctor context
 
 BROKER_PORT ?= 5680
 
@@ -24,5 +24,10 @@ execute:
 	@test -n "$(ID)" || { echo "Usage: make execute ID=workflow-id"; exit 1; }
 	docker compose exec -T -e N8N_RUNNERS_BROKER_PORT=$(BROKER_PORT) n8n n8n execute --id="$(ID)"
 
-test-intake:
-	python3 scripts/test-engineering-intake.py
+doctor:
+	python3 scripts/doctor.py
+
+context:
+	@mkdir -p exports-private
+	python3 scripts/build-context.py > exports-private/project-context.md
+	@echo "Review exports-private/project-context.md before sharing (pinned local HEAD)"

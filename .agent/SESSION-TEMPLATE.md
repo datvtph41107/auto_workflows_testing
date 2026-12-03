@@ -1,15 +1,16 @@
-# Session record
-- Date / branch / commit before:
-- Active task ID / requirement:
-- Goal and scope:
-- Observed baseline:
-- Evidence / links / versions:
-- Options and decision:
-- Actions performed (exact commands or UI steps):
-- Expected output:
-- Actual output / execution ID (redacted):
-- Failure cases and rollback:
-- Result: NOT RUN | PASS | FAIL | BLOCKED
-- Cost / limitations:
-- Changed files / commit after:
-- Next task / required user decision:
+# Session <unique-id>
+- Owner / actor:
+- Created at / updated at:
+- Project / environment:
+- Core revision (full SHA):
+- Requirement ID / revision:
+- Parent session / task (if any):
+- Status: proposed | reviewing | approved | executing | blocked | verified | closed
+## Problem and scope
+## Non-goals
+## Evidence and decisions
+## Proposed tasks (IDs, inherited scope, dependencies, acceptance)
+## Approval (actor, exact approved revision/scope; none by default)
+## Changes and evidence (actual commit/PR/execution only)
+## Blockers and risks
+## Handoff (next action; do not implicitly dispatch)
