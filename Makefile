@@ -1,12 +1,15 @@
-.PHONY: health workflows restart import-new wait-ready execute doctor context verify-baseline
+.PHONY: health readiness workflows restart import-new wait-ready execute doctor context verify-baseline
 
 BROKER_PORT ?= 5680
 
 health:
-	curl -fsS http://localhost:5679/healthz
-	@echo
+	python3 scripts/runtime.py health
+
+readiness:
+	python3 scripts/runtime.py readiness
 
 workflows:
+	python3 scripts/runtime.py readiness
 	docker compose exec -T n8n n8n list:workflow
 
 restart:
@@ -17,11 +20,11 @@ import-new:
 	python3 scripts/import-workflow.py "$(FILE)"
 
 wait-ready:
-	curl -fsS --retry 15 --retry-all-errors --retry-delay 2 --max-time 3 http://localhost:5679/healthz
-	@echo
+	python3 scripts/runtime.py wait-ready
 
 execute:
 	@test -n "$(ID)" || { echo "Usage: make execute ID=workflow-id"; exit 1; }
+	python3 scripts/runtime.py readiness
 	docker compose exec -T -e N8N_RUNNERS_BROKER_PORT=$(BROKER_PORT) n8n n8n execute --id="$(ID)"
 
 doctor:

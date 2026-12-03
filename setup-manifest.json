@@ -44,8 +44,8 @@
     {
       "id": "S03",
       "title": "Start runtime & owner",
-      "action": "Start pinned compose; verify health/version; initialize own owner if fresh; inspect inventory",
-      "acceptance": "Health ok; n8n 2.49.9; owner login and inventory confirmed"
+      "action": "Start pinned compose; wait for database readiness before CLI; verify health/version; initialize own owner if fresh; inspect inventory",
+      "acceptance": "Health ok; database readiness HTTP 200; n8n 2.49.9; owner login and inventory confirmed"
     },
     {
       "id": "S04",
@@ -69,7 +69,7 @@
       "id": "S07",
       "title": "Readiness & session",
       "action": "Collect per-environment readiness report; verify independent session template and no implicit dispatch",
-      "acceptance": "READY for core lab if required gates pass; optional services marked NOT_REQUIRED; next SESSION-001"
+      "acceptance": "READY for core lab if required gates pass; database readiness HTTP 200; optional services marked NOT_REQUIRED; next SESSION-001"
     }
   ],
   "required_workflows": [

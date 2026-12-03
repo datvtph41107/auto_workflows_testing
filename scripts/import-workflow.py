@@ -4,6 +4,7 @@ import argparse
 import json
 import subprocess
 from pathlib import Path
+from runtime import require_ready, RuntimeProbeError
 
 
 def main():
@@ -40,6 +41,10 @@ def main():
         'trap \'rm -f "$f"\' EXIT; cat > "$f"; '
         'n8n import:workflow --input="$f"',
     ]
+    try:
+        require_ready()
+    except RuntimeProbeError as exc:
+        parser.exit(1, f'BLOCKED import: {exc}\n')
     subprocess.run(command, input=json.dumps(workflow), text=True, check=True)
     print("Import command finished. Verify new workflow ID with make workflows.")
 
