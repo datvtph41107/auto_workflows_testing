@@ -1,0 +1,3 @@
+# S-20261203-onboarding
+Core base: 559135bb28a3d8a9668a6916ec0113f008010486; requirement REQ-004 amendment; status: reviewing / local verification pending.
+User requests clean local machine and one portable start prompt with consistent templates and setup results across ChatGPT accounts. Scope: core entrypoint, setup manifest, template, runbook, static verifier, two manual setup workflows. Non-goals: global Docker cleanup, production dispatch, autonomous AI execution, mandatory OpenAI API. Decision: standardized evidence and gates, not identical model wording. Evidence: source prepared; local and fresh-chat tests pending. Next: S00–S07, compare second client. No secrets recorded.

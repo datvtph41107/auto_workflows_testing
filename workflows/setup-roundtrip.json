@@ -1,0 +1,165 @@
+{
+  "name": "SETUP-ROUNDTRIP — Scoped Issue Probe",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "12000000-0000-4000-8000-000000000001",
+      "name": "Manual Trigger"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Replace the three placeholders only after an explicitly approved probe exists.\nconst issueNumber = 0;\nconst nonce = 'REPLACE_WITH_NONCE';\nconst expectedAuthor = 'REPLACE_WITH_GITHUB_LOGIN';\nif (!Number.isSafeInteger(issueNumber) || issueNumber < 1 || !/^[a-f0-9]{32}$/.test(nonce) || !/^[A-Za-z0-9-]{1,39}$/.test(expectedAuthor)) throw new Error('Configure approved probe number, 32 hex nonce and actual GitHub login');\nreturn [{json:{issueNumber,nonce,expectedAuthor}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "id": "12000000-0000-4000-8000-000000000002",
+      "name": "Probe Configuration"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'https://api.github.com/repos/datvtph41107/auto_workflows_testing/issues/' + $json.issueNumber }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "id": "12000000-0000-4000-8000-000000000003",
+      "name": "Read Approved Probe"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const i = $input.first().json;\nconst p = $('Probe Configuration').first().json;\nconst title = '[SETUP-ROUNDTRIP] ' + p.nonce;\nconst body = 'workspace-readiness-v1\\nnonce: ' + p.nonce + '\\naction: setup.probe\\nOnly close this synthetic probe after verifying exact title, body and author.';\nif (i.number !== p.issueNumber || i.state !== 'open' || i.pull_request || i.user?.login?.toLowerCase() !== p.expectedAuthor.toLowerCase() || i.title !== title || i.body !== body) throw new Error('Probe is closed, changed, untrusted or not the configured issue');\nreturn [{json:{issueNumber:p.issueNumber,nonce:p.nonce,body:body+'\\n\\n## n8n readiness result\\nstatus: write_verified\\nnonce: '+p.nonce+'\\nexecution_id: '+$execution.id}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ],
+      "id": "12000000-0000-4000-8000-000000000004",
+      "name": "Validate Exact Probe"
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "={{ 'https://api.github.com/repos/datvtph41107/auto_workflows_testing/issues/' + $json.issueNumber }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi",
+        "options": {
+          "timeout": 30000
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ { state: 'closed', body: $json.body } }}"
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        0
+      ],
+      "id": "12000000-0000-4000-8000-000000000005",
+      "name": "Close Exact Probe"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const i = $input.first().json;\nconst p = $('Validate Exact Probe').first().json;\nif (i.number !== p.issueNumber || i.state !== 'closed' || i.body !== p.body) throw new Error('Probe write response mismatch');\nreturn [{json:{status:'write_verified',issue_number:i.number,nonce:p.nonce,execution_id:$execution.id,issue_url:i.html_url}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        0
+      ],
+      "id": "12000000-0000-4000-8000-000000000006",
+      "name": "Verify Write Result"
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Probe Configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Probe Configuration": {
+      "main": [
+        [
+          {
+            "node": "Read Approved Probe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Approved Probe": {
+      "main": [
+        [
+          {
+            "node": "Validate Exact Probe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Exact Probe": {
+      "main": [
+        [
+          {
+            "node": "Close Exact Probe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Close Exact Probe": {
+      "main": [
+        [
+          {
+            "node": "Verify Write Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  }
+}

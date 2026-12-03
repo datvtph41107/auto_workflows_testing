@@ -1,8 +1,4 @@
-# Handoff — RESET-001
-Date: 2026-12-03.
-Active requirement: REQ-004; session: S-RESET-001.
-- Chủ dự án yêu cầu reset workflow local và xây lại baseline, setup/access, session isolation, core/subtask inheritance.
-- Repo pre-reset 378aaa6a60727e9c05ff5222bd8d6d4b507afaac; các workflow definition cũ giữ trong Git history, không triển khai lại.
-- Baseline v1 đã soạn; local cleanup, n8n health, workflow inventory empty chưa xác minh. Thực hiện docs/onboarding/RESET-001.md. Không xóa volume, tài khoản, credentials; giữ Issue #1.
-- Next after cleanup: SETUP-001, /init on fresh chat and access verification, then first connectivity workflow from new contract.
-- OpenAI API path superseded and deferred; no mandatory paid API, no dispatcher/agent/Figma execution yet. Main unchanged.
+# Handoff — SETUP-001 / protocol 1.1
+Date: 2026-12-03. User intends clean local install and new chat/account test; no actual deletion verified. Fresh environment path replaces mandatory old-runtime reset gate.
+Start via START.md. Required response template and setup-manifest.json define eight gates. Two new manual setup workflow definitions prepared; no runtime evidence yet. S06 requires explicit user-approved unique synthetic issue. No paid AI API, no dispatcher, no automatic design/code.
+Next: use single /start prompt in fresh chat, S00, S01–S07 as evidence arrives. Old runtime evidence historical only. Local backup/deletion entirely user's scope; no destructive command required for onboarding. Main unchanged.

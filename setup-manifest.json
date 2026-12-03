@@ -1,0 +1,93 @@
+{
+  "protocol_version": "1.1",
+  "project": "auto_workflows_testing",
+  "repository": "datvtph41107/auto_workflows_testing",
+  "branch": "dev",
+  "runtime": {
+    "n8n_version": "2.49.9",
+    "url": "http://localhost:5679"
+  },
+  "mandatory_sources": [
+    "START.md",
+    "AGENTS.md",
+    ".agent/PROJECT.md",
+    ".agent/COMMANDS.md",
+    ".agent/BOOTSTRAP.md",
+    "TODO.md",
+    ".agent/HANDOFF.md",
+    "docs/requirements/REQ-004.md",
+    "docs/onboarding/SETUP.md",
+    "docs/onboarding/RESPONSE-TEMPLATE.md",
+    "docs/operations/ACCESS.md",
+    "docs/operations/SESSION-PROTOCOL.md",
+    ".agent/SESSION-TEMPLATE.md"
+  ],
+  "steps": [
+    {
+      "id": "S00",
+      "title": "Bootstrap & AI Client",
+      "action": "Resolve live dev SHA; read mandatory manifest files; inspect actual GitHub tool and identity capability",
+      "acceptance": "S00 report with SHA, source paths and connector capability; public read alone does not prove authorization"
+    },
+    {
+      "id": "S01",
+      "title": "Local prerequisites",
+      "action": "Verify OS, Git, Python, make, curl, Docker and Compose; install only missing dependencies",
+      "acceptance": "Version output and docker info success"
+    },
+    {
+      "id": "S02",
+      "title": "Clone & validate baseline",
+      "action": "Clone dev into new directory or safely sync existing clean checkout; validate repository",
+      "acceptance": "Full SHA and make verify-baseline PASS"
+    },
+    {
+      "id": "S03",
+      "title": "Start runtime & owner",
+      "action": "Start pinned compose; verify health/version; initialize own owner if fresh; inspect inventory",
+      "acceptance": "Health ok; n8n 2.49.9; owner login and inventory confirmed"
+    },
+    {
+      "id": "S04",
+      "title": "GitHub access & credentials",
+      "action": "Configure scoped n8n GitHub token; verify AI and runtime separately",
+      "acceptance": "Identity/access evidence, token scope confirmed without secret"
+    },
+    {
+      "id": "S05",
+      "title": "Read-only workflow",
+      "action": "Import new SETUP-READ once, bind two credentials, run manually",
+      "acceptance": "read_verified, full revision and START.md blob SHA; cross-check Git tree"
+    },
+    {
+      "id": "S06",
+      "title": "Scoped round-trip",
+      "action": "Create explicitly authorized synthetic probe issue; import SETUP-ROUNDTRIP, configure exact issue and nonce; run manually",
+      "acceptance": "Issue closed with matching nonce and execution ID; independently fetch result; second manual run blocked"
+    },
+    {
+      "id": "S07",
+      "title": "Readiness & session",
+      "action": "Collect per-environment readiness report; verify independent session template and no implicit dispatch",
+      "acceptance": "READY for core lab if required gates pass; optional services marked NOT_REQUIRED; next SESSION-001"
+    }
+  ],
+  "required_workflows": [
+    {
+      "path": "workflows/setup-read.json",
+      "name": "SETUP-READ — GitHub Readiness"
+    },
+    {
+      "path": "workflows/setup-roundtrip.json",
+      "name": "SETUP-ROUNDTRIP — Scoped Issue Probe"
+    }
+  ],
+  "optional_services": [
+    "figma",
+    "obsidian",
+    "coding_runtime",
+    "supabase",
+    "notification"
+  ],
+  "dispatch_enabled": false
+}

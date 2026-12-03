@@ -1,4 +1,4 @@
-.PHONY: health workflows restart import-new wait-ready execute doctor context
+.PHONY: health workflows restart import-new wait-ready execute doctor context verify-baseline
 
 BROKER_PORT ?= 5680
 
@@ -31,3 +31,6 @@ context:
 	@mkdir -p exports-private
 	python3 scripts/build-context.py > exports-private/project-context.md
 	@echo "Review exports-private/project-context.md before sharing (pinned local HEAD)"
+
+verify-baseline:
+	python3 scripts/verify-baseline.py

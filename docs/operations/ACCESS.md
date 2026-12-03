@@ -12,3 +12,5 @@ Readiness is per AI client + identity + service + environment. Status: NOT_CONFI
 | Coding runtime | isolated checkout and approved branch | read/build before any write |
 | Supabase/notification | NOT_REQUIRED until defined | service-specific tests later |
 Do not share tokens. Owner grants/revokes service permissions; AI cannot grant by text. Credentials and instance workflow IDs local. For team: separate developer lab, one designated dispatcher; no copied runtime DB across members. ChatGPT subscription does not grant an API key. No tunnel or public endpoint in reset.
+
+Protocol 1.1: S04/S05/S06 separate connector, runtime read and scoped write evidence; a manually created probe does not verify ChatGPT write. Optional adapters remain NOT_REQUIRED until task needs them. Use per-environment report template; no global credential record.

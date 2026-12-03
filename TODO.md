@@ -1,20 +1,13 @@
-# TODO — Baseline v1
-Current phase: RESET-001 (REQ-004 R0). One bounded phase at a time. Historical TODO at 378aaa6a60727e9c05ff5222bd8d6d4b507afaac.
-## RESET-001
-- [x] R0.01 Establish new requirement, archive pointer, core/session/command/access documents and reset guide.
-- [ ] R0.02 Inspect inventory, stop old executions/published triggers, private recovery backup or acknowledge loss.
-- [ ] R0.03 Delete seven old workflows via GUI; preserve owner/credentials/volume.
-- [ ] R0.04 Verify health and empty inventory including archived filter; record evidence.
-## SETUP-001
-- [ ] R1.01 New chat /init reads exact revision and identifies active phase.
-- [ ] R2.01 Local setup and doctor; verify own account/service scope; no shared credentials.
-- [ ] R2.02 GitHub read + bounded write probe; distinguish AI client/n8n identities.
-- [ ] R2.03 First new setup/access workflow and runtime test, no reused legacy imports.
-## SESSION-001
-- [ ] R3/R4 Independent session and subtask inheritance; versioned core change review; two-session test.
-- [ ] R5 Contracts, command protocol execution and trusted approval.
-## ORCHESTRATE-001
-- [ ] R6 Approved task polling, claim/deduplication, routing and result; publish one dispatcher only.
-- [ ] R7 Service adapters in sequence: GitHub, coding runtime, Figma, Obsidian, data when needed.
-- [ ] R8 Feedback, notification, reporting and recovery.
-- [ ] R9 Second member/AI account onboarding and isolation verification.
+# TODO — Baseline 1.1
+Current phase: SETUP-001 / REQ-004. Per-environment gates belong to each member, not global checkmarks.
+- [x] CORE: portable baseline and reset history (559135b).
+- [x] SETUP: START, manifest, fixed response template, detailed clean-machine runbook, static verifier and two manual workflow definitions.
+- [ ] S00 fresh chat bootstrap test with same template.
+- [ ] S01 prerequisites, S02 clone/verify, S03 runtime and owner (fresh machine or existing).
+- [ ] S04 actual scoped access, S05 read test, S06 round-trip and rejected rerun.
+- [ ] S07 readiness report; independently test second chat/account.
+- [ ] SESSION-001 two independent sessions, inherited tasks, core-change review and contracts.
+- [ ] ORCHESTRATE-001 trusted approval, claim/dedup, routing, actual automatic feedback.
+- [ ] SERVICES-001 coding/Figma/Obsidian/data adapters when requirements and permissions verified.
+- [ ] FEEDBACK-001 reporting, recovery, team onboarding.
+Prior RESET-001 local cleanup unverified; fresh install is approved alternate path, not proof of deletion. No automatic dispatcher yet.

@@ -1,2 +1,2 @@
-# Active workflow definitions
-Empty at RESET-001 by design. Do not import old definitions. Pre-reset workflows available at https://github.com/datvtph41107/auto_workflows_testing/tree/378aaa6a60727e9c05ff5222bd8d6d4b507afaac/workflows. New definitions added only after reset gate and requirement approval. No credentials or instance-specific IDs in portable definitions.
+# Active setup workflows — 1.1
+setup-read.json: S05 read dev ref and START.md at pinned SHA; read-only. setup-roundtrip.json: S06 manually close only approved unique synthetic issue, no schedule. Import once, bind instance credentials, never commit credential exports. No other active definitions. Historical definitions at 378aaa6. Follow docs/onboarding/SETUP.md.

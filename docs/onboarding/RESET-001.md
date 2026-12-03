@@ -22,3 +22,6 @@ make workflows
 git status --short --branch
 ```
 Expected health ok and no workflow rows (also check archived filter), credentials/account still accessible. Send evidence without secrets. If other workflows exist, report and decide scope. No import/publish new workflows. Next SETUP-001 fresh chat bootstrap. Backup/cleanup not executed by assistant.
+
+## Fresh installation alternative (ADR-004)
+For a machine intentionally reset by its owner, use START.md and S01–S03. Do not require old workflow/credential preservation or old backup when user explicitly chooses fresh environment, but warn that deleting volume destroys local history/settings/credentials; save any needed archive outside deletion scope. Never recommend global Docker prune, deleting unrelated resources, or deleting local source before checking uncommitted work. Fresh gate verifies initial inventory empty, not prior deletion.

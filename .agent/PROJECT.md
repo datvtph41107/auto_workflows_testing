@@ -2,7 +2,7 @@
 project_id: auto_workflows_testing
 repository: https://github.com/datvtph41107/auto_workflows_testing
 development_branch: dev
-baseline_version: 1.0
+baseline_version: 1.1
 current_requirement: REQ-004
 ## Business target
 Một hệ thống phát triển dự án từ thảo luận, requirement và task được phê duyệt đến n8n điều phối GitHub, coding runtime, Figma, docs/Obsidian, data và reporting. ChatGPT thực hiện reasoning trong chat; không mặc định gọi AI API có phí. AI độc lập cần runtime được kiểm chứng riêng.
