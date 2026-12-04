@@ -10,6 +10,8 @@ import subprocess
 import tempfile
 import time
 import urllib.request
+import uuid
+from deployment_result import export_result
 
 ROOT = Path(__file__).resolve().parents[2]
 STATE = ROOT / 'exports-private' / 'deploy-001'
@@ -128,7 +130,10 @@ def launch(name, port, image_id, revision, network=None):
     return run(*args, image_id)
 
 
-def deploy(revision):
+def deploy(revision, progress=None):
+    if progress is None:
+        progress = {}
+    progress['phase'] = 'preflight'
     if inspect(PREVIOUS) is not None or inspect(CANDIDATE) is not None:
         raise RuntimeError('leftover deployment containers: inspect manually; no automatic cleanup')
     old = inspect(ACTIVE)
@@ -138,13 +143,16 @@ def deploy(revision):
     if old:
         health(18080, old_revision)
     run('docker','network','inspect',NETWORK)
+    progress['phase'] = 'build'
     image_id = image(revision)
+    progress['phase'] = 'candidate'
     try:
         launch(CANDIDATE,18081,image_id,revision)
         health(18081,revision)
     finally:
         remove(CANDIDATE)
     # Single-port cutover: brief interruption, no claim of zero downtime.
+    progress['phase'] = 'cutover'
     try:
         if old:
             run('docker','stop',ACTIVE)
@@ -152,11 +160,14 @@ def deploy(revision):
         launch(ACTIVE,18080,image_id,revision,NETWORK)
         health(18080,revision)
     except Exception:
+        if old:
+            progress['rollback'] = 'unverified'
         if inspect(PREVIOUS) is not None:
             remove(ACTIVE)
             run('docker','rename',PREVIOUS,ACTIVE)
             run('docker','start',ACTIVE)
             health(18080,old_revision)
+            progress.update(rollback='verified', rollback_revision=old_revision)
         elif old:
             # Stop or rename failed: preserve original container, restart if needed.
             existing=inspect(ACTIVE)
@@ -165,9 +176,11 @@ def deploy(revision):
             if not existing['State']['Running']:
                 run('docker','start',ACTIVE)
             health(18080,old_revision)
+            progress.update(rollback='verified', rollback_revision=old_revision)
         else:
             remove(ACTIVE)
         raise
+    progress['phase'] = 'cleanup'
     if old:
         remove(PREVIOUS)
     return {'image_id':image_id,'health_url':'http://127.0.0.1:18080/health'}
@@ -175,20 +188,27 @@ def deploy(revision):
 
 def tick():
     state = load('result.json')
+    if state.get('status') in ('succeeded', 'failed'):
+        export_result(STATE, state)
     head = remote_head()
     if not eligible(head,load('approval.json'),state):
         print(f'NO_ACTION remote={head}', flush=True); return
-    atomic('result.json', {'revision':head,'status':'running'})
+    attempt_id = uuid.uuid4().hex
+    progress = {}
+    atomic('result.json', {'revision':head,'status':'running','attempt_id':attempt_id})
     try:
-        result=deploy(head)
+        result=deploy(head, progress)
     except Exception as exc:
-        atomic('result.json',{'revision':head,'status':'failed','error':type(exc).__name__})
+        failed = {'revision':head,'status':'failed','attempt_id':attempt_id,'error':type(exc).__name__, **progress}
+        atomic('result.json',failed)
+        export_result(STATE, failed)
         # Local stderr only, do not publish raw logs.
         if isinstance(exc, subprocess.CalledProcessError):
             print((exc.stderr or '')[-2000:], flush=True)
         raise
-    result.update(revision=head,status='succeeded')
+    result.update(revision=head,status='succeeded',attempt_id=attempt_id,phase='complete')
     atomic('result.json',result)
+    export_result(STATE, result)
     print(json.dumps(result),flush=True)
 
 
@@ -196,7 +216,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     sub=parser.add_subparsers(dest='action',required=True)
     a=sub.add_parser('approve'); a.add_argument('revision')
-    sub.add_parser('status'); sub.add_parser('once'); sub.add_parser('watch')
+    sub.add_parser('status'); sub.add_parser('once'); sub.add_parser('watch'); sub.add_parser('export-result')
     args=parser.parse_args()
     STATE.mkdir(parents=True,exist_ok=True,mode=0o700)
     if args.action=='status':
@@ -207,6 +227,8 @@ def main():
         atomic('approval.json',{'revision':args.revision}); print('Approved exact revision only.'); return
     with (STATE/'runner.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        if args.action == 'export-result':
+            print(json.dumps(export_result(STATE, load('result.json')), indent=2)); return
         while True:
             tick()
             if args.action=='once': return

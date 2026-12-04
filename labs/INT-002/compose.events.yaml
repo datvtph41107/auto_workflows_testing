@@ -1,0 +1,10 @@
+# Append after the root compose and existing local orchestration override.
+services:
+  n8n:
+    volumes:
+      - type: bind
+        source: ./exports-private/deploy-001/notifications
+        target: /home/node/.n8n-files/deploy-001
+        read_only: true
+        bind:
+          create_host_path: false

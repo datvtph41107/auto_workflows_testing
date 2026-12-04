@@ -1,0 +1,221 @@
+{
+  "name": "INT-002 — Deployment Result Notification",
+  "nodes": [
+    {
+      "name": "Manual Preview",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        -100
+      ],
+      "id": "82d20000-5f2d-4fc9-ae41-000000000001"
+    },
+    {
+      "name": "Every Five Minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 5
+            }
+          ]
+        }
+      },
+      "position": [
+        0,
+        100
+      ],
+      "id": "82d20000-5f2d-4fc9-ae41-000000000002"
+    },
+    {
+      "name": "Read Runner Result",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/home/node/.n8n-files/deploy-001/latest.json",
+        "options": {}
+      },
+      "position": [
+        240,
+        0
+      ],
+      "id": "82d20000-5f2d-4fc9-ae41-000000000003"
+    },
+    {
+      "name": "Extract JSON",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "parameters": {
+        "operation": "fromJson",
+        "binaryPropertyName": "data",
+        "destinationKey": "data",
+        "options": {}
+      },
+      "position": [
+        480,
+        0
+      ],
+      "id": "82d20000-5f2d-4fc9-ae41-000000000004"
+    },
+    {
+      "name": "Prepare Result Notification",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ],
+      "id": "82d20000-5f2d-4fc9-ae41-000000000005",
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const e = $input.first().json.data;\nconst phases = ['preflight','build','candidate','cutover','cleanup','complete','unknown'];\nconst rollbacks = ['not_reported','unverified','verified'];\nconst sha = v => typeof v === 'string' && /^[a-f0-9]{40}$/.test(v);\nif (!e || e.schema !== 1 || e.service !== 'deploy001-backend' || !sha(e.revision) || typeof e.event_id !== 'string' || !/^[a-f0-9]{32}$/.test(e.event_id) || !['succeeded','failed'].includes(e.status) || !phases.includes(e.phase) || !rollbacks.includes(e.rollback) || typeof e.legacy !== 'boolean') throw new Error('Invalid deployment result');\nif (e.status === 'succeeded' && (e.rollback !== 'not_reported' || !['complete','unknown'].includes(e.phase))) throw new Error('Inconsistent result');\nif (e.rollback === 'verified' ? (e.status !== 'failed' || e.phase !== 'cutover' || !sha(e.rollback_revision)) : e.rollback_revision !== undefined) throw new Error('Invalid rollback result');\nconst lines = ['DEPLOY-001 — ' + (e.status === 'succeeded' ? 'Deployment succeeded' : 'Deployment failed'), 'Revision: ' + e.revision, 'Phase: ' + e.phase, 'Rollback: ' + e.rollback];\nif (e.rollback === 'verified') lines.push('Restored revision: ' + e.rollback_revision);\nlines.push('Source: ' + (e.legacy ? 'previously saved runner result' : 'deployment runner'));\nreturn [{json:{event_id:e.event_id,revision:e.revision,deployment_status:e.status,rollback:e.rollback,request_id:'deploy-event-'+e.event_id,channel:'engineering',text:lines.join('\\n')}}];"
+      }
+    },
+    {
+      "name": "Approve Result Notifications",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        0
+      ],
+      "id": "82d20000-5f2d-4fc9-ae41-000000000006",
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Authorize only this local lab's terminal deployment results to the private channel.\nconst approved = false;\nconst p = $input.first().json;\nif (approved !== true) return [];\nreturn [{json:{request_id:p.request_id,channel:p.channel,text:p.text}}];"
+      }
+    },
+    {
+      "name": "Send Result",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "POST",
+        "url": "http://telegram-service:8080/posts",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 40000
+        }
+      },
+      "retryOnFail": false,
+      "position": [
+        1200,
+        0
+      ],
+      "id": "82d20000-5f2d-4fc9-ae41-000000000007"
+    },
+    {
+      "name": "Verify Result Notification",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1440,
+        0
+      ],
+      "id": "82d20000-5f2d-4fc9-ae41-000000000008",
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const r = $input.first().json;\nconst p = $('Prepare Result Notification').first().json;\nif (r.request_id !== p.request_id || r.status !== 'sent' || !Number.isSafeInteger(r.chat_id) || r.chat_id >= 0 || !Number.isSafeInteger(r.message_id) || r.message_id <= 0 || !Number.isFinite(Date.parse(r.created_at))) throw new Error('Result notification not verified');\nreturn [{json:{status:'result_notification_recorded',event_id:p.event_id,revision:p.revision,deployment_status:p.deployment_status,rollback:p.rollback,request_id:r.request_id,message_id:r.message_id,created_at:r.created_at,execution_id:String($execution.id)}}];"
+      }
+    }
+  ],
+  "connections": {
+    "Manual Preview": {
+      "main": [
+        [
+          {
+            "node": "Read Runner Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every Five Minutes": {
+      "main": [
+        [
+          {
+            "node": "Read Runner Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Runner Result": {
+      "main": [
+        [
+          {
+            "node": "Extract JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract JSON": {
+      "main": [
+        [
+          {
+            "node": "Prepare Result Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Result Notification": {
+      "main": [
+        [
+          {
+            "node": "Approve Result Notifications",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approve Result Notifications": {
+      "main": [
+        [
+          {
+            "node": "Send Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Result": {
+      "main": [
+        [
+          {
+            "node": "Verify Result Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timezone": "Asia/Ho_Chi_Minh"
+  },
+  "active": false,
+  "pinData": {}
+}
