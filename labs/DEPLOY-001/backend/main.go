@@ -29,6 +29,13 @@ func routes() http.Handler {
 			log.Printf("write health: %v", err)
 		}
 	})
+	mux.HandleFunc("GET /version", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+		w.Header().Set("Cache-Control", "no-store")
+		if _, err := w.Write([]byte(revision + "\n")); err != nil {
+			log.Printf("write version: %v", err)
+		}
+	})
 	return mux
 }
 
