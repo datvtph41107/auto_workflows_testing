@@ -1,0 +1,80 @@
+{
+  "name": "TELEGRAM-003 — Publishing History",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "b1066000-5f2d-4fc9-ae41-000000000001",
+      "name": "Manual History"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "http://telegram-service:8080/posts?limit=20&offset=0",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 35000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ],
+      "id": "b1066000-5f2d-4fc9-ae41-000000000002",
+      "name": "Get Publishing History"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const r = $input.first().json;\nconst s = r.summary;\nconst count = n => Number.isSafeInteger(n) && n >= 0;\nif (!s || !count(s.total) || !count(s.sent) || !count(s.attempted_outcome_unknown) || s.total !== s.sent + s.attempted_outcome_unknown || r.total !== s.total || r.limit !== 20 || r.offset !== 0 || !Array.isArray(r.items) || r.items.length !== Math.min(20,r.total) || r.next_offset !== (r.total > 20 ? 20 : null)) throw new Error('Invalid history page');\nfor (const p of r.items) {\n  if (typeof p.request_id !== 'string' || !Number.isSafeInteger(p.chat_id) || p.chat_id >= 0 || !Number.isFinite(Date.parse(p.created_at)) || (p.status === 'sent' ? !(Number.isSafeInteger(p.message_id) && p.message_id > 0) : p.status !== 'attempted_outcome_unknown' || p.message_id !== undefined)) throw new Error('Invalid receipt');\n}\nreturn [{json:{status:'history_verified',summary:s,items:r.items,next_offset:r.next_offset,execution_id:String($execution.id)}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ],
+      "id": "b1066000-5f2d-4fc9-ae41-000000000003",
+      "name": "Verify History"
+    }
+  ],
+  "connections": {
+    "Manual History": {
+      "main": [
+        [
+          {
+            "node": "Get Publishing History",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Publishing History": {
+      "main": [
+        [
+          {
+            "node": "Verify History",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "active": false,
+  "pinData": {}
+}

@@ -43,3 +43,6 @@ Sources: https://core.telegram.org/bots/api#getme ; https://core.telegram.org/bo
 
 ## TG-04 extension
 The earlier scope/evidence above describes the original probe. See [TG-04](TG-04.md) for the new dynamic API, manual workflow, revised privacy check, credential permissions and acceptance procedure. Existing probe state is retained.
+
+## TG-05 extension
+See [TG-05](TG-05.md) for the read-only publishing history and reporting workflow. Existing dynamic receipts and probe state are preserved.

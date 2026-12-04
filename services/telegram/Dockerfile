@@ -1,6 +1,6 @@
 FROM golang:1.26-bookworm AS build
 WORKDIR /src
-COPY go.mod client.go main.go service_test.go posts.go posts_test.go ./
+COPY go.mod client.go main.go service_test.go posts.go posts_test.go history.go history_test.go ./
 RUN CGO_ENABLED=0 GOTOOLCHAIN=local GOPROXY=off go test ./... && CGO_ENABLED=0 GOTOOLCHAIN=local GOPROXY=off go build -trimpath -o /app . && mkdir /state && touch /state/.keep
 FROM scratch
 COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt

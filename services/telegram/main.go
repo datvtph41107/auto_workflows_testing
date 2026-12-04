@@ -173,6 +173,7 @@ func (s *service) routes() http.Handler {
 	mux.HandleFunc("GET /posts/probe", s.auth(s.status))
 	mux.HandleFunc("POST /posts/probe", s.auth(s.send))
 	mux.HandleFunc("POST /posts", s.auth(s.publish))
+	mux.HandleFunc("GET /posts", s.auth(s.listPosts))
 	mux.HandleFunc("GET /posts/{request_id}", s.auth(s.getPost))
 	return mux
 }
