@@ -1,0 +1,109 @@
+{
+  "name": "DEPLOY-001 — Backend Health Monitor",
+  "nodes": [
+    {
+      "name": "Manual Check",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        -100
+      ],
+      "id": "487e0046-e602-53b2-9ced-509b35dd44f8"
+    },
+    {
+      "name": "Every Five Minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 5
+            }
+          ]
+        }
+      },
+      "position": [
+        0,
+        100
+      ],
+      "id": "d04d1f8b-7a16-56ab-90ae-a736720136e3"
+    },
+    {
+      "name": "Read Backend Health",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "GET",
+        "url": "http://deploy001-backend:8080/health",
+        "options": {
+          "timeout": 5000
+        }
+      },
+      "position": [
+        240,
+        0
+      ],
+      "id": "77d8c71b-7ede-586e-8d1e-a65309ab84fd"
+    },
+    {
+      "name": "Verify Health",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const h = $input.first().json;\nif (h.status !== 'ok' || h.service !== 'deploy001-backend' || typeof h.revision !== 'string' || !/^[a-f0-9]{40}$/.test(h.revision)) throw new Error('Invalid backend health response');\nreturn [{json:{status:'healthy',service:h.service,revision:h.revision,execution_id:String($execution.id)}}];"
+      },
+      "position": [
+        480,
+        0
+      ],
+      "id": "a9ae8652-8ca4-5b48-81b3-3ed639c04b39"
+    }
+  ],
+  "connections": {
+    "Manual Check": {
+      "main": [
+        [
+          {
+            "node": "Read Backend Health",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every Five Minutes": {
+      "main": [
+        [
+          {
+            "node": "Read Backend Health",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Backend Health": {
+      "main": [
+        [
+          {
+            "node": "Verify Health",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "active": false,
+  "pinData": {}
+}
