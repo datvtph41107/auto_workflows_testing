@@ -3,4 +3,6 @@
 !client.go
 !main.go
 !service_test.go
+!posts.go
+!posts_test.go
 !Dockerfile

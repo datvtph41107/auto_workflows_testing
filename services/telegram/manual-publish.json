@@ -1,0 +1,110 @@
+{
+  "name": "TELEGRAM-002 — Manual Publish",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "9bc60000-5f2d-4fc9-ae41-000000000001",
+      "name": "Manual Publish"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "JavaScript",
+        "jsCode": "// Review the exact destination and text before setting approved=true.\nconst approved = false;\nconst post = { request_id: 'tg04-lab-001', channel: 'engineering', text: 'TG-04 — dynamic publishing test from n8n.' };\nif (approved !== true) throw new Error('Not approved: review post and set approved=true for this exact request.');\nreturn [{json:post}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "id": "9bc60000-5f2d-4fc9-ae41-000000000002",
+      "name": "Prepare Approved Post"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://telegram-service:8080/posts",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 40000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        0
+      ],
+      "id": "9bc60000-5f2d-4fc9-ae41-000000000003",
+      "name": "Publish Post",
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "JavaScript",
+        "jsCode": "const r = $input.first().json;\nconst expected = $('Prepare Approved Post').first().json;\nif (r.request_id !== expected.request_id || r.status !== 'sent' || !Number.isSafeInteger(r.chat_id) || r.chat_id >= 0 || !Number.isSafeInteger(r.message_id) || r.message_id <= 0) throw new Error('Publishing receipt not verified');\nreturn [{json:{request_id:r.request_id,status:r.status,chat_id:r.chat_id,message_id:r.message_id,created_at:r.created_at,execution_id:String($execution.id)}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ],
+      "id": "9bc60000-5f2d-4fc9-ae41-000000000004",
+      "name": "Verify Receipt"
+    }
+  ],
+  "connections": {
+    "Manual Publish": {
+      "main": [
+        [
+          {
+            "node": "Prepare Approved Post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Approved Post": {
+      "main": [
+        [
+          {
+            "node": "Publish Post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publish Post": {
+      "main": [
+        [
+          {
+            "node": "Verify Receipt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "active": false,
+  "pinData": {}
+}

@@ -28,8 +28,10 @@ type bot struct {
 	Username string `json:"username"`
 }
 type chat struct {
-	ID   int64  `json:"id"`
-	Type string `json:"type"`
+	ID              int64    `json:"id"`
+	Type            string   `json:"type"`
+	Username        string   `json:"username"`
+	ActiveUsernames []string `json:"active_usernames"`
 }
 type member struct {
 	Status  string `json:"status"`
@@ -104,8 +106,8 @@ func (c *telegramClient) check(ctx context.Context, target int64) (connection, e
 	if err := c.call(ctx, "getChat", map[string]int64{"chat_id": target}, &ch); err != nil {
 		return connection{}, err
 	}
-	if ch.ID != target || ch.Type != "channel" {
-		return connection{}, errors.New("target must be configured channel")
+	if ch.ID != target || ch.Type != "channel" || ch.Username != "" || len(ch.ActiveUsernames) != 0 {
+		return connection{}, errors.New("target must be configured private channel")
 	}
 	if err := c.call(ctx, "getChatMember", map[string]int64{"chat_id": target, "user_id": b.ID}, &m); err != nil {
 		return connection{}, err
@@ -119,8 +121,12 @@ func (c *telegramClient) check(ctx context.Context, target int64) (connection, e
 const probeText = "Telegram Service — controlled lab probe v1."
 
 func (c *telegramClient) sendProbe(ctx context.Context, target int64) (message, error) {
+	return c.sendText(ctx, target, probeText)
+}
+
+func (c *telegramClient) sendText(ctx context.Context, target int64, text string) (message, error) {
 	var m message
-	err := c.call(ctx, "sendMessage", map[string]any{"chat_id": target, "text": probeText, "allow_paid_broadcast": false}, &m)
+	err := c.call(ctx, "sendMessage", map[string]any{"chat_id": target, "text": text, "allow_paid_broadcast": false}, &m)
 	if err != nil {
 		return message{}, err
 	}

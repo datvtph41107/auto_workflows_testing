@@ -40,3 +40,6 @@ TG01 identity getMe, TG02 exact channel and permissions, TG03 one explicit probe
 Go 1.23.2 local go test (four subcases success, denied, malformed upstream response called timeout, wrong chat; auth/invalid payload/duplicate/reconstructed service checks), go vet and go build passed with mock HTTP server. No actual network timeout test, real Telegram, Docker image build, volume initialization, setup helper, n8n import or live send verified by assistant. Verify on local machine. State file is not a general job store. A named volume must be preserved; never docker compose down -v. Stop with docker compose stop (retains state), start with docker compose up -d. No automatic retry. Docker base image tag needs pull on first build.
 
 Sources: https://core.telegram.org/bots/api#getme ; https://core.telegram.org/bots/api#getchatmember ; https://core.telegram.org/bots/api#sendmessage ; https://core.telegram.org/bots/api#getupdates ; https://docs.docker.com/compose/how-tos/networking/
+
+## TG-04 extension
+The earlier scope/evidence above describes the original probe. See [TG-04](TG-04.md) for the new dynamic API, manual workflow, revised privacy check, credential permissions and acceptance procedure. Existing probe state is retained.
