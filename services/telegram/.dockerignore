@@ -7,4 +7,6 @@
 !posts_test.go
 !history.go
 !history_test.go
+!management.go
+!management_test.go
 !Dockerfile

@@ -175,6 +175,9 @@ func (s *service) routes() http.Handler {
 	mux.HandleFunc("POST /posts", s.auth(s.publish))
 	mux.HandleFunc("GET /posts", s.auth(s.listPosts))
 	mux.HandleFunc("GET /posts/{request_id}", s.auth(s.getPost))
+	mux.HandleFunc("PATCH /posts/{request_id}", s.auth(s.manage))
+	mux.HandleFunc("DELETE /posts/{request_id}", s.auth(s.manage))
+	mux.HandleFunc("GET /posts/{request_id}/operations", s.auth(s.operations))
 	return mux
 }
 func main() {

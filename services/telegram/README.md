@@ -46,3 +46,6 @@ The earlier scope/evidence above describes the original probe. See [TG-04](TG-04
 
 ## TG-05 extension
 See [TG-05](TG-05.md) for the read-only publishing history and reporting workflow. Existing dynamic receipts and probe state are preserved.
+
+## TG-05.05 extension
+See [Message management](TG-05-management.md) for editing/deleting previously published dynamic lab posts, operation receipts and separate manual acceptance. Publishing history continues to report original sends; management state is separate.

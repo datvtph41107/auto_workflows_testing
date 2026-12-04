@@ -26,16 +26,19 @@ type postInput struct {
 }
 
 type postResult struct {
-	RequestID string    `json:"request_id"`
-	Status    string    `json:"status"`
-	ChatID    int64     `json:"chat_id"`
-	MessageID int64     `json:"message_id,omitempty"`
-	CreatedAt time.Time `json:"created_at"`
+	RequestID    string    `json:"request_id"`
+	Status       string    `json:"status"`
+	ChatID       int64     `json:"chat_id"`
+	MessageID    int64     `json:"message_id,omitempty"`
+	CreatedAt    time.Time `json:"created_at"`
+	Revision     int       `json:"revision"`
+	MessageState string    `json:"message_state,omitempty"`
 }
 
 type postRecord struct {
 	postResult
-	Fingerprint string `json:"fingerprint"`
+	Fingerprint string             `json:"fingerprint"`
+	Operations  []messageOperation `json:"operations,omitempty"`
 }
 
 func validRequestID(id string) bool { return id != "probe" && requestIDPattern.MatchString(id) }
@@ -50,6 +53,9 @@ func readPost(path string, id string) (postRecord, error) {
 	}
 	if json.Unmarshal(b, &rec) != nil || rec.RequestID != id || rec.ChatID >= 0 || rec.CreatedAt.IsZero() || !keyPattern.MatchString(rec.Fingerprint) || !((rec.Status == "sent" && rec.MessageID > 0) || (rec.Status == unknownStatus && rec.MessageID == 0)) {
 		return postRecord{}, errors.New("invalid post record")
+	}
+	if !validateManagement(rec) {
+		return postRecord{}, errors.New("invalid management history")
 	}
 	return rec, nil
 }

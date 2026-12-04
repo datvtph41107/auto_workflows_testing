@@ -1,0 +1,110 @@
+{
+  "name": "TELEGRAM-004 — Message Management",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "98380000-5f2d-4fc9-ae41-000000000001",
+      "name": "Manual Management"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Choose a disposable lab post only. Inspect the saved receipt before approval.\nconst approved = false;\nconst action = 'edit'; // edit or delete\nconst request_id = 'tg05-management-001';\nconst operation_id = 'edit-001';\nconst message_id = 0; // replace with the actual message_id\nconst expected_revision = 0;\nconst text = 'TG-05 — edited test message.';\nif (approved !== true) throw new Error('Not approved');\nif (!['edit','delete'].includes(action) || !/^[a-z0-9][a-z0-9_-]{0,63}$/.test(request_id) || request_id === 'probe' || !/^[a-z0-9][a-z0-9_-]{0,63}$/.test(operation_id) || operation_id === 'probe' || !Number.isSafeInteger(message_id) || message_id <= 0 || !Number.isSafeInteger(expected_revision) || expected_revision < 0) throw new Error('Invalid operation');\nconst body = {operation_id,expected_revision,message_id,confirm:action+':'+request_id};\nif (action === 'edit') body.text = text;\nreturn [{json:{request_id,action,method:action==='edit'?'PATCH':'DELETE',body}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "id": "98380000-5f2d-4fc9-ae41-000000000002",
+      "name": "Prepare Operation"
+    },
+    {
+      "parameters": {
+        "method": "={{ $json.method }}",
+        "url": "={{ 'http://telegram-service:8080/posts/' + $json.request_id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "timeout": 40000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        0
+      ],
+      "id": "98380000-5f2d-4fc9-ae41-000000000003",
+      "name": "Manage Message",
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const r = $input.first().json;\nconst expected = $('Prepare Operation').first().json;\nconst p = r.post;\nconst op = r.operation;\nif (!p || !op || p.request_id !== expected.request_id || p.message_id !== expected.body.message_id || p.status !== 'sent' || !Number.isSafeInteger(p.chat_id) || p.chat_id >= 0 || op.operation_id !== expected.body.operation_id || op.action !== expected.action || op.status !== 'applied' || op.revision !== expected.body.expected_revision+1 || !Number.isFinite(Date.parse(op.completed_at)) || p.revision !== op.revision || p.message_state !== (expected.action==='edit'?'edited':'deleted')) throw new Error('Operation receipt not verified; inspect stored history');\nreturn [{json:{status:'operation_verified',post:p,operation:op,execution_id:String($execution.id)}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ],
+      "id": "98380000-5f2d-4fc9-ae41-000000000004",
+      "name": "Verify Operation"
+    }
+  ],
+  "connections": {
+    "Manual Management": {
+      "main": [
+        [
+          {
+            "node": "Prepare Operation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Operation": {
+      "main": [
+        [
+          {
+            "node": "Manage Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manage Message": {
+      "main": [
+        [
+          {
+            "node": "Verify Operation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "active": false,
+  "pinData": {}
+}
