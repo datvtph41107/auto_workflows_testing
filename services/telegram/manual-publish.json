@@ -15,7 +15,7 @@
     {
       "parameters": {
         "mode": "runOnceForAllItems",
-        "language": "JavaScript",
+        "language": "javaScript",
         "jsCode": "// Review the exact destination and text before setting approved=true.\nconst approved = false;\nconst post = { request_id: 'tg04-lab-001', channel: 'engineering', text: 'TG-04 — dynamic publishing test from n8n.' };\nif (approved !== true) throw new Error('Not approved: review post and set approved=true for this exact request.');\nreturn [{json:post}];"
       },
       "type": "n8n-nodes-base.code",
@@ -53,7 +53,7 @@
     {
       "parameters": {
         "mode": "runOnceForAllItems",
-        "language": "JavaScript",
+        "language": "javaScript",
         "jsCode": "const r = $input.first().json;\nconst expected = $('Prepare Approved Post').first().json;\nif (r.request_id !== expected.request_id || r.status !== 'sent' || !Number.isSafeInteger(r.chat_id) || r.chat_id >= 0 || !Number.isSafeInteger(r.message_id) || r.message_id <= 0) throw new Error('Publishing receipt not verified');\nreturn [{json:{request_id:r.request_id,status:r.status,chat_id:r.chat_id,message_id:r.message_id,created_at:r.created_at,execution_id:String($execution.id)}}];"
       },
       "type": "n8n-nodes-base.code",
