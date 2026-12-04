@@ -1,0 +1,6 @@
+**
+!go.mod
+!client.go
+!main.go
+!service_test.go
+!Dockerfile

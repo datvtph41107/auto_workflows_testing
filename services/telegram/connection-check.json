@@ -1,0 +1,80 @@
+{
+  "name": "TELEGRAM-001 — Connection Check",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "c9c99183-363f-4e6f-a15b-097f0e463fad",
+      "name": "Manual Check"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "http://telegram-service:8080/bot/check",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 35000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ],
+      "id": "9f1ecaa6-9bac-488b-8d30-02994bfb7da9",
+      "name": "Check Telegram Service"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const r = $input.first().json;\nif (r.can_post !== true || !Number.isSafeInteger(r.bot_id) || r.bot_id <= 0 || !Number.isSafeInteger(r.chat_id) || r.chat_id >= 0 || typeof r.username !== 'string' || !r.username) throw new Error('Telegram connection not verified');\nreturn [{json:{status:'connection_verified',can_post:true,execution_id:String($execution.id)}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ],
+      "id": "11bb2a70-eb3e-4774-ad2f-1ea957bc4a13",
+      "name": "Verify Connection"
+    }
+  ],
+  "connections": {
+    "Manual Check": {
+      "main": [
+        [
+          {
+            "node": "Check Telegram Service",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Telegram Service": {
+      "main": [
+        [
+          {
+            "node": "Verify Connection",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "active": false,
+  "pinData": {}
+}
