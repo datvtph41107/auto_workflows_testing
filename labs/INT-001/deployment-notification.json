@@ -1,0 +1,196 @@
+{
+  "name": "INT-001 — Deployment Notification",
+  "nodes": [
+    {
+      "name": "Manual Preview",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        -100
+      ],
+      "id": "81d10000-5f2d-4fc9-ae41-000000000001"
+    },
+    {
+      "name": "Every Five Minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 5
+            }
+          ]
+        }
+      },
+      "position": [
+        0,
+        100
+      ],
+      "id": "81d10000-5f2d-4fc9-ae41-000000000002"
+    },
+    {
+      "name": "Read Backend Health",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "GET",
+        "url": "http://deploy001-backend:8080/health",
+        "options": {
+          "timeout": 5000
+        }
+      },
+      "position": [
+        240,
+        0
+      ],
+      "id": "81d10000-5f2d-4fc9-ae41-000000000003"
+    },
+    {
+      "name": "Prepare Notification",
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const h = $input.first().json;\nif (h.status !== 'ok' || h.service !== 'deploy001-backend' || typeof h.revision !== 'string' || !/^[a-f0-9]{40}$/.test(h.revision)) throw new Error('Invalid backend health response');\nconst revision = h.revision;\nconst request_id = 'deploy001-' + revision;\nconst text = ['DEPLOY-001 — Runtime healthy', 'Service: deploy001-backend', 'Revision: ' + revision, 'Health: OK', 'Source: periodic runtime observation'].join('\\n');\nreturn [{json:{revision,request_id,channel:'engineering',text}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ],
+      "id": "81d10000-5f2d-4fc9-ae41-000000000004"
+    },
+    {
+      "name": "Approve Notifications",
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Enable only after reviewing the exact private channel and notification scope.\n// This authorizes one notification per distinct healthy DEPLOY-001 revision.\nconst approved = false;\nconst p = $input.first().json;\nif (approved !== true) return [];\nreturn [{json:{request_id:p.request_id,channel:p.channel,text:p.text}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ],
+      "id": "81d10000-5f2d-4fc9-ae41-000000000005"
+    },
+    {
+      "name": "Send Notification",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "POST",
+        "url": "http://telegram-service:8080/posts",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 40000
+        }
+      },
+      "retryOnFail": false,
+      "position": [
+        960,
+        0
+      ],
+      "id": "81d10000-5f2d-4fc9-ae41-000000000006"
+    },
+    {
+      "name": "Verify Notification",
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const r = $input.first().json;\nconst expected = $('Prepare Notification').first().json;\nif (r.request_id !== expected.request_id || r.status !== 'sent' || !Number.isSafeInteger(r.chat_id) || r.chat_id >= 0 || !Number.isSafeInteger(r.message_id) || r.message_id <= 0 || !Number.isFinite(Date.parse(r.created_at))) throw new Error('Notification receipt not verified');\nreturn [{json:{status:'notification_recorded',revision:expected.revision,request_id:r.request_id,chat_id:r.chat_id,message_id:r.message_id,created_at:r.created_at,message_state:r.message_state || 'unmodified',execution_id:String($execution.id)}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        0
+      ],
+      "id": "81d10000-5f2d-4fc9-ae41-000000000007"
+    }
+  ],
+  "connections": {
+    "Manual Preview": {
+      "main": [
+        [
+          {
+            "node": "Read Backend Health",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every Five Minutes": {
+      "main": [
+        [
+          {
+            "node": "Read Backend Health",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Backend Health": {
+      "main": [
+        [
+          {
+            "node": "Prepare Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Notification": {
+      "main": [
+        [
+          {
+            "node": "Approve Notifications",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approve Notifications": {
+      "main": [
+        [
+          {
+            "node": "Send Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Notification": {
+      "main": [
+        [
+          {
+            "node": "Verify Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timezone": "Asia/Ho_Chi_Minh"
+  },
+  "active": false,
+  "pinData": {}
+}
